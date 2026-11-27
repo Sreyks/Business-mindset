@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Пополнение счёта — личный кабинет АСВТ</title>
+<script src="js/app-mode.js"></script><script src="js/theme-init.js"></script>
+<link rel="icon" href="img/asvt-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="geologica.css">
+<link rel="stylesheet" href="css/site.css?v=8">
+<link rel="stylesheet" href="css/glass.css?v=3">
+<link rel="stylesheet" href="css/cabinet.css?v=20">
+</head>
+<!-- ЛИЧНЫЙ КАБИНЕТ · ПОПОЛНЕНИЕ СЧЁТА. Три шага: сумма → подтверждение → квитанция.
+     Полей для номера карты здесь НЕТ и быть не должно: настоящий оператор не собирает данные карт у себя,
+     а отправляет человека на защищённую страницу банка. Пока банк не подключён, сервер работает
+     в тестовом режиме (PAYMENT_MODE=sandbox): деньги с карты не списываются, пополнение сразу пишется в историю. -->
+<body data-area="cabinet" data-page="payment">
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header class="top" id="top"></header>
+
+<main id="main" class="cab" aria-busy="true">
+  <header class="cab-head">
+    <a class="back" href="cabinet.html">← В кабинет</a>
+    <h1>Пополнение счёта</h1>
+    <p data-f="where">Загружаем ваш договор…</p>
+  </header>
+
+  <ol class="psteps" id="psteps" aria-label="Шаги оплаты">
+    <li data-n="1" aria-current="step">Сумма и способ</li>
+    <li data-n="2">Подтверждение</li>
+    <li data-n="3">Квитанция</li>
+  </ol>
+
+  <!-- ШАГ 1 · сумма и способ -->
+  <div class="blocks" id="step1">
+    <section class="blk w7 gb-glass" aria-labelledby="pay-sum">
+      <div class="blk-name"><h2 id="pay-sum">Сколько положить на счёт</h2></div>
+      <form class="cform" id="pay-form" novalidate>
+        <div class="chips" id="sum-chips" role="group" aria-label="Быстрый выбор суммы"></div>
+        <label class="cfld"><span>Или своя сумма, ₽</span>
+          <input class="cin" id="sum" name="sum" inputmode="numeric" autocomplete="off" maxlength="5" aria-describedby="sum-err">
+          <small>За один раз — от 10 до 10 000 ₽</small></label>
+        <p class="msg err" id="sum-err" role="alert"></p>
+        <fieldset class="cfld">
+          <legend class="sr-only">Способ оплаты</legend>
+          <span>Способ оплаты</span>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="method" value="sbp" checked><span>По QR-коду (СБП)<small>В приложении вашего банка, без комиссии</small></span></label>
+            <label class="opt"><input type="radio" name="method" value="card"><span>Банковской картой<small>На защищённой странице банка</small></span></label>
+          </div>
+        </fieldset>
+        <button class="cbtn cbtn-main cbtn-big" type="submit" id="go">Продолжить</button>
+      </form>
+    </section>
+    <aside class="blk w5 gb-glass" aria-labelledby="pay-total">
+      <div class="blk-name"><h2 id="pay-total">Что получится</h2></div>
+      <dl class="kv">
+        <div><dt>Сейчас на счёте</dt><dd data-f="now">—</dd></div>
+        <div><dt>Пополнение</dt><dd data-f="add">—</dd></div>
+        <div><dt>Комиссия</dt><dd>0 ₽</dd></div>
+        <div class="total"><dt>Станет на счёте</dt><dd data-f="after">—</dd></div>
+      </dl>
+      <p class="msg info" data-f="hint" hidden></p>
+    </aside>
+  </div>
+
+  <!-- ШАГ 2 · подтверждение -->
+  <div class="blocks" id="step2" hidden>
+    <section class="blk w7 gb-glass" aria-labelledby="pay-check">
+      <div class="blk-name"><h2 id="pay-check">Проверьте платёж</h2></div>
+      <dl class="kv">
+        <div><dt>Договор</dt><dd data-f="c-contract">—</dd></div>
+        <div><dt>Способ оплаты</dt><dd data-f="c-method">—</dd></div>
+        <div class="total"><dt>К оплате</dt><dd data-f="c-sum">—</dd></div>
+      </dl>
+      <div class="qr-box" id="qr-box" hidden>Здесь появится QR-код банка, когда оператор подключит приём платежей</div>
+      <p class="msg warn">Тестовый режим оплаты. Банк к сайту ещё не подключён, поэтому деньги с карты не списываются: после подтверждения сумма сразу запишется на счёт.</p>
+      <p class="msg err" id="pay-err" role="alert"></p>
+      <div class="acts">
+        <button class="cbtn cbtn-main cbtn-big" type="button" id="confirm">Подтвердить платёж</button>
+        <button class="cbtn cbtn-big" type="button" id="back1">Изменить сумму</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ШАГ 3 · квитанция -->
+  <div class="blocks" id="step3" hidden>
+    <section class="blk w7 gb-glass" aria-labelledby="pay-done" tabindex="-1" id="receipt">
+      <div class="receipt-ok" aria-hidden="true"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <div class="blk-name"><h2 id="pay-done" data-f="r-title">Счёт пополнен</h2></div>
+      <dl class="kv">
+        <div><dt>Договор</dt><dd data-f="r-contract">—</dd></div>
+        <div><dt>Плательщик</dt><dd data-f="r-name">—</dd></div>
+        <div><dt>Дата и время</dt><dd data-f="r-when">—</dd></div>
+        <div><dt>Способ оплаты</dt><dd data-f="r-method">—</dd></div>
+        <div><dt>Номер операции</dt><dd data-f="r-id">—</dd></div>
+        <div><dt>Сумма</dt><dd data-f="r-sum">—</dd></div>
+        <div class="total"><dt>На счёте сейчас</dt><dd data-f="r-balance">—</dd></div>
+      </dl>
+      <p class="tbl-note">Платёж проведён в тестовом режиме: с карты деньги не списаны.</p>
+      <div class="acts">
+        <a class="cbtn cbtn-main cbtn-big" href="cabinet.html">В кабинет</a>
+        <button class="cbtn cbtn-big" type="button" id="print">Напечатать квитанцию</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="js/liquid-nav.js?v=6"></script>
+<script type="module" src="js/cab/payment.js?v=1"></script>
+</body>
+</html>

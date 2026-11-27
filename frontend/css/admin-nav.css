@@ -1,0 +1,243 @@
+/* Рабочее место оператора: шапка и «жидкое» меню-капелька — ТЕ ЖЕ, что в кабинете абонента.
+   Это выдержки из site.css (шапка, меню Nimbus) и cabinet.css (цвета шапки, меню на трёх ширинах, кнопки-значки).
+   Скопированы, а не подключены целиком: site.css задаёт общие имена (.btn, .page, .hero), которые у оператора значат другое. */
+body.adm { --top-h: 76px; --blue: var(--c-main); --blue-dark: var(--c-link); --navy: #0f1b3d; --ink-soft: var(--c-soft); }
+
+/* ================= шапка ================= */
+.top {
+  position: sticky; top: 0; z-index: 50;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px;
+  min-height: var(--top-h); padding: 12px clamp(16px, 3vw, 40px);
+}
+/* матовая подложка появляется после прокрутки. Она на отдельном слое (::before), а не на самой шапке:
+   backdrop-filter у родителя «привязывает» к нему всё закреплённое на экране, и меню на телефоне не уезжало бы вниз */
+.top::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .3s; pointer-events: none;
+  background: rgba(244, 248, 252, .72);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3);
+  box-shadow: 0 1px 0 var(--line);
+}
+.top.is-scrolled::before { opacity: 1; }
+
+.brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; justify-self: start; }
+.brand svg { flex: none; }
+.brand-logo { position: relative; display: inline-flex; flex: none; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 13px; -webkit-tap-highlight-color: transparent; }
+.brand-logo:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.brand-text { display: block; text-decoration: none; color: inherit; }
+.brand-logo > svg { transition: opacity .4s ease; }
+.brand-logo.is-animating > svg { opacity: 0; }
+.brand-anim { position: absolute; left: -12.4px; top: -12.4px; width: 68.8px; height: 68.8px; pointer-events: none; z-index: 2; transition: opacity .4s ease; }
+.brand b { display: block; font-size: 22px; font-weight: 800; letter-spacing: .02em; line-height: 1; }
+.brand small { display: block; margin-top: 4px; font-size: 12.5px; color: var(--ink-soft); line-height: 1; }
+
+.top-actions { display: flex; align-items: center; gap: 10px; justify-self: end; }
+
+/* ================= «жидкое» меню (стили компонента Nimbus Liquid Navbar) ================= */
+.nimbus-nav {
+  --n-tint: rgba(255, 255, 255, .14); --n-fg: #0b132b; --n-fg-soft: rgba(11, 19, 43, .72); --n-rim: rgba(255, 255, 255, .7);
+  position: relative; display: inline-flex; align-items: center; padding: 4px; border-radius: 999px; isolation: isolate;
+  user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.nimbus-glass {
+  position: absolute; inset: 0; border-radius: inherit; z-index: -2; overflow: hidden; background: var(--n-tint);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2) brightness(1.08); backdrop-filter: blur(10px) saturate(1.2) brightness(1.08);
+  box-shadow: inset 0 1px 1px var(--n-rim), inset 0 0 0 1px rgba(255, 255, 255, .2), 0 12px 32px -14px rgba(0, 40, 90, .5), 0 2px 6px rgba(0, 40, 90, .1);
+}
+.nimbus-nav[data-refract="on"] .nimbus-glass {
+  -webkit-backdrop-filter: url(#nimbus-refract) blur(2px) saturate(1.2) brightness(1.08);
+  backdrop-filter: url(#nimbus-refract) blur(2px) saturate(1.2) brightness(1.08);
+}
+.nimbus-water { position: absolute; left: -14px; top: -14px; z-index: -1; pointer-events: none; }
+.nimbus-nav[data-gl="off"] .nimbus-water { display: none; }
+.nimbus-drop {
+  display: none; position: absolute; top: 4px; bottom: 4px; left: 0; border-radius: 999px; z-index: -1; pointer-events: none; will-change: transform, width;
+  background: radial-gradient(120% 140% at 30% 0%, rgba(255, 255, 255, .75), rgba(255, 255, 255, 0) 55%), rgba(255, 255, 255, .38);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .95), inset 0 -2px 6px rgba(54, 104, 242, .22), inset 0 0 0 1px rgba(255, 255, 255, .55), 0 6px 16px -6px rgba(0, 70, 140, .45);
+}
+.nimbus-nav[data-gl="off"] .nimbus-drop { display: block; }
+/* страница не из меню (например «Оплата») — капли нет вовсе */
+.nimbus-nav.no-active .nimbus-water, .nimbus-nav.no-active .nimbus-drop { display: none; }
+.nimbus-item {
+  position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 13px;
+  border: 0; border-radius: 999px; background: none; color: var(--n-fg-soft);
+  font: inherit; font-weight: 500; font-size: 15px; line-height: 1; letter-spacing: -.01em; white-space: nowrap;
+  text-decoration: none; cursor: pointer; transition: color .25s;
+}
+.nimbus-item:hover, .nimbus-item[aria-current="page"] { color: var(--n-fg); }
+.nimbus-item:focus-visible { outline: 3px solid var(--blue-dark); outline-offset: 2px; border-radius: 999px; }
+.nv-ico { position: relative; display: inline-flex; flex: none; }
+.nv-ico svg { transition: transform .45s cubic-bezier(.3, 1.6, .5, 1); }
+.nimbus-item[aria-current="page"] .nv-ico svg { transform: translateY(-1px) scale(1.08); }
+.nv-door { fill: transparent; }
+.svg-defs { position: absolute; }
+
+/* сценки значков: у каждого пункта своя */
+.nv-ico[data-fx="pop"] svg { animation: nvPop .5s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes nvPop { 0% { transform: scale(.72); } 60% { transform: scale(1.2); } 100% { transform: translateY(-1px) scale(1.08); } }
+.nv-ico[data-fx="spin"] svg { animation: nvSpin 1s cubic-bezier(.2, .75, .25, 1) both; }
+@keyframes nvSpin { 0% { transform: perspective(80px) rotateY(0); } 100% { transform: perspective(80px) rotateY(360deg) translateY(-1px) scale(1.08); } }
+.nv-ico[data-fx="glow"] svg { animation: nvHop .8s cubic-bezier(.3, 1.4, .5, 1) both; transform-origin: 50% 100%; }
+@keyframes nvHop { 0% { transform: none; } 30% { transform: translateY(-5px) scale(1.04, .96); } 55% { transform: translateY(0) scale(1.12, .88); } 75% { transform: translateY(-2px) scale(.98, 1.04); } 100% { transform: translateY(-1px) scale(1.08); } }
+.nv-ico[data-fx="glow"] .nv-door { animation: nvDoor 1.3s ease both; }
+@keyframes nvDoor { 0% { fill: transparent; } 30% { fill: #fff; } 100% { fill: rgba(54, 104, 242, .35); } }
+.nv-ico[data-fx="wave"] svg { animation: nvWave .9s ease-in-out both; transform-origin: 50% 92%; }
+@keyframes nvWave { 0% { transform: none; } 20% { transform: rotate(-15deg); } 40% { transform: rotate(12deg); } 60% { transform: rotate(-8deg); } 80% { transform: rotate(4deg); } 100% { transform: translateY(-1px) scale(1.08); } }
+
+/* ---------- средний экран: меню уходит на второй этаж ---------- */
+@media (max-width: 1280px) {
+  :root { --top-h: 124px; }
+  .top { grid-template-columns: 1fr auto; row-gap: 10px; }
+  .top .nimbus-nav { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
+}
+/* ---------- телефон: меню внизу экрана, под большой палец ---------- */
+@media (max-width: 760px) {
+  :root { --top-h: 68px; }
+  body { padding-bottom: 92px; }
+  .top { padding: 10px 16px; gap: 10px; }
+  .brand small, .top-actions .btn-ghost, .who span { display: none; }
+  .brand b { font-size: 20px; }
+  .top .btn { height: 44px; padding: 0 16px; font-size: 15px; }
+  .top .nimbus-nav {
+    position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+    --n-tint: rgba(255, 255, 255, .55);
+  }
+  /* под меню проезжает текст — здесь стекло матовое, без «преломления», иначе буквы размазываются */
+  .top .nimbus-nav .nimbus-glass { -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }
+  .nimbus-item { height: 44px; padding: 0 12px; }
+  /* подпись видна только у выбранного пункта (для программ чтения с экрана остаётся у всех) */
+  .nimbus-item:not([aria-current="page"]) .nimbus-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+
+/* ================= шапка в цветах кабинета ================= */
+body.adm { min-height: 100svh; font-size: 16px; }
+body.adm :focus-visible { outline-color: var(--c-link); }
+body.adm .top::before { background: color-mix(in srgb, var(--c-bg) 76%, transparent); box-shadow: 0 1px 0 var(--c-line); }
+body.adm .brand { color: var(--c-ink); }
+body.adm .brand img { flex: none; border-radius: 13px; }
+body.adm .brand small { color: var(--c-soft); font-size: 15px; }
+body.adm .nimbus-nav { --n-tint: var(--c-drawer); --n-fg: var(--c-ink); --n-fg-soft: var(--c-soft); --n-rim: var(--c-edge); }
+body.adm .nimbus-item { font-size: 15px; }
+
+.icon-btn {
+  position: relative; display: inline-grid; place-items: center; flex: none; width: 48px; height: 48px; padding: 0;
+  border: 1px solid var(--c-line); border-radius: 50%; color: var(--c-btn-ink); background: var(--c-btn); cursor: pointer;
+  text-decoration: none; transition: background .2s, transform .2s;
+}
+.icon-btn:hover { background: var(--c-btn-hover); }
+.icon-btn:active { transform: scale(.95); }
+/* счётчик непрочитанных уведомлений на колокольчике */
+.n-badge { position: absolute; right: -4px; top: -4px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--c-bad); color: #fff; font-size: 13px; font-weight: 700; line-height: 22px; text-align: center; }
+:root[data-theme="dark"] .n-badge { color: #3b0d07; }
+/* солнышко ↔ луна: показываем тот значок, на который можно переключиться */
+#theme svg { position: absolute; left: 12px; top: 12px; transition: transform .45s cubic-bezier(.22, 1, .36, 1), opacity .3s; }
+#theme .t-moon { opacity: 0; transform: rotate(-90deg) scale(.4); }
+:root[data-theme="light"] #theme .t-sun { opacity: 0; transform: rotate(90deg) scale(.4); }
+:root[data-theme="light"] #theme .t-moon { opacity: 1; transform: none; }
+
+
+/* ================= меню кабинета: три вида =================
+   1) шире 1240 px   — в шапке, одна строка: значок + подпись;
+   2) 601–1240 px    — «половина экрана»: та же строка и тоже СВЕРХУ, но только значки (подпись остаётся для чтения с экрана и в подсказке);
+   3) до 600 px      — телефон: меню-«таблетка» сверху по центру. Прокрутил вниз — сжимается в кружок-бургер, нажал — разворачивается
+                       (логика — js/cab/pill.js, разметка — js/cab/shell.js; идея — присланный хозяином компонент AnimatedNavFramer).
+   Правила site.css (второй этаж под 1280 px и меню внизу экрана под 760 px) для кабинета отменены: меню всегда наверху. */
+body.adm { --top-h: 76px; }
+@media (max-width: 1280px) {
+  body.adm { padding-bottom: 0; }
+  body.adm .top { grid-template-columns: 1fr auto 1fr; row-gap: 0; }
+  body.adm .top .nimbus-nav { grid-column: 2; grid-row: auto; justify-self: center; position: relative; left: auto; bottom: auto; transform: none; }
+  .toasts { bottom: 24px; }
+}
+@media (max-width: 1240px) {
+  /* только значки */
+  body.adm .nimbus-item { width: 44px; height: 44px; padding: 0; justify-content: center; }
+  body.adm .nimbus-item .nimbus-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  body.adm .top .cbtn span { display: none; }           /* у «Выйти» остаётся значок */
+  body.adm .top .cbtn { min-height: 48px; width: 48px; padding: 0; }
+  body.adm .brand small { display: none; }
+}
+@media (max-width: 760px) {
+  body.adm .brand-text { display: none; }               /* остаётся только знак АСВТ */
+}
+
+/* ---------- телефон ---------- */
+.nv-burger { display: none; }
+@media (max-width: 600px) {
+  /* шапка: сверху остаётся место под «таблетку», ниже — знак и кнопки; сама шапка уезжает при прокрутке, «таблетка» остаётся */
+  body.adm .top { position: relative; grid-template-columns: 1fr auto; padding-top: calc(max(10px, env(safe-area-inset-top)) + 64px); padding-bottom: 6px; }
+  body.adm .top::before { display: none; }
+  body.adm .brand-text { display: block; }
+  body.adm .brand small { display: none; }
+
+  body.adm .top .nimbus-nav {
+    --item: 44px; --w-full: calc(var(--n, 6) * var(--item) + 8px); --w-ball: 52px;
+    position: fixed; z-index: 60; top: max(10px, env(safe-area-inset-top)); left: 0; right: 0; bottom: auto; margin-inline: auto;
+    width: var(--w-full); height: 52px; padding: 4px; transform: none; justify-self: auto; grid-column: auto; grid-row: auto;
+    flex-wrap: nowrap; justify-content: flex-start; -webkit-tap-highlight-color: transparent;
+    transition: width .62s cubic-bezier(.3, 1.25, .45, 1);
+    animation: pill-in .7s cubic-bezier(.3, 1.3, .45, 1) backwards;              /* при загрузке «таблетка» опускается сверху, как в оригинале */
+  }
+  body.adm .nimbus-item { flex: none; width: var(--item); height: var(--item); }
+  body.adm .nimbus-nav .nimbus-glass { -webkit-backdrop-filter: blur(12px) saturate(1.4); backdrop-filter: blur(12px) saturate(1.4); }
+
+  /* пункты выезжают «лесенкой» слева направо */
+  body.adm .nimbus-item {
+    transition: opacity .3s ease, transform .5s cubic-bezier(.3, 1.5, .5, 1), color .25s, visibility 0s;
+    transition-delay: calc(.16s + var(--i, 0) * .045s), calc(.16s + var(--i, 0) * .045s), 0s, 0s;
+  }
+  /* свёрнуто: кружок с бургером */
+  body.adm .nimbus-nav[data-collapsed="true"] { width: var(--w-ball); }
+  body.adm .nimbus-nav[data-collapsed="true"] .nimbus-item {
+    opacity: 0; transform: translateX(-18px) scale(.9); visibility: hidden; pointer-events: none;
+    transition-delay: calc((var(--n, 6) - 1 - var(--i, 0)) * .03s), calc((var(--n, 6) - 1 - var(--i, 0)) * .03s), 0s, .35s;   /* уходят в обратном порядке */
+  }
+  /* пока идёт переход, вода и капля скрыты — иначе они «отстают» от меняющейся ширины */
+  body.adm .nimbus-nav .nimbus-drop, body.adm .nimbus-nav .nimbus-water { transition: opacity .25s; }
+  body.adm .nimbus-nav.is-moving .nimbus-drop, body.adm .nimbus-nav.is-moving .nimbus-water,
+  body.adm .nimbus-nav[data-collapsed="true"] .nimbus-drop, body.adm .nimbus-nav[data-collapsed="true"] .nimbus-water { opacity: 0; }
+
+  .nv-burger {
+    position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; width: 100%; padding: 0; border: 0; border-radius: 999px;
+    color: var(--n-fg); background: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    opacity: 0; transform: scale(.8); visibility: hidden; pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease, visibility 0s .2s;
+  }
+  .nimbus-nav[data-collapsed="true"] .nv-burger {
+    opacity: 1; transform: scale(1); visibility: visible; pointer-events: auto;
+    transition: opacity .3s ease .15s, transform .5s cubic-bezier(.3, 1.6, .5, 1) .15s, visibility 0s;               /* значок проявляется чуть позже сжатия */
+  }
+  .nimbus-nav[data-collapsed="true"] .nv-burger:active { transform: scale(.92); transition-duration: .12s; transition-delay: 0s; }
+  .nv-burger:focus-visible { outline: 3px solid var(--c-link); outline-offset: 2px; }
+  .toasts { bottom: 20px; }
+}
+@keyframes pill-in { from { opacity: 0; transform: translateY(-80px); } }
+@media (prefers-reduced-motion: reduce) {
+  body.adm .top .nimbus-nav, body.adm .nimbus-item, .nv-burger { transition: none !important; animation: none !important; transition-delay: 0s !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cab, .cab.is-entering, .toast, .dlg, .dlg-wrap { animation: none; transition: none; }
+  .cbtn, .icon-btn, .chip, .cin, #theme svg { transition: none; }
+}
+
+
+/* кнопки кабинета (для «Выйти» в шапке) */
+/* ================= кнопки ================= */
+.cbtn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 0 22px;
+  border: 1px solid var(--c-line); border-radius: 999px; font: inherit; font-size: 16px; font-weight: 600;
+  color: var(--c-btn-ink); background: var(--c-btn); text-decoration: none; cursor: pointer;
+  transition: background .2s, transform .2s, filter .2s, box-shadow .2s;
+}
+.cbtn:hover { background: var(--c-btn-hover); }
+.cbtn:active { transform: scale(.97); }
+.cbtn-main { border-color: transparent; color: var(--c-main-ink); background: var(--c-main); box-shadow: 0 14px 28px -14px var(--c-main); }
+.cbtn-main:hover { background: var(--c-main); filter: brightness(1.1); }
+.cbtn-big { min-height: 50px; padding: 0 28px; font-size: 16px; }
+.cbtn-small { min-height: 40px; padding: 0 16px; font-size: 15px; }
+.cbtn[disabled], .cbtn[aria-disabled="true"] { opacity: .6; cursor: not-allowed; filter: none; transform: none; }
+.link { color: var(--c-link); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.link:hover { color: var(--c-ink); }
+button.link { padding: 0; border: 0; background: none; font: inherit; font-weight: 600; cursor: pointer; }
+

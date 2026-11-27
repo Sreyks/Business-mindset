@@ -1,0 +1,42 @@
+# [(3) ЭТАП 3 Challenge — Kubernetes: запуск в кластере]
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: backups
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests: { storage: 2Gi }
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: backup
+spec:
+  schedule: "15 3 * * *"
+  timeZone: Europe/Moscow
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        metadata:
+          labels: { db-client: "true" }
+        spec:
+          enableServiceLinks: false
+          restartPolicy: OnFailure
+          containers:
+            - name: pg-dump
+              image: postgres:18-alpine
+              command: ["sh", "-c", "set -e; f=/backups/asvt-$(date +%F-%H%M).dump; pg_dump -h db -Fc > \"$f.part\"; test -s \"$f.part\"; mv \"$f.part\" \"$f\"; ls -1t /backups/asvt-*.dump | tail -n +15 | xargs -r rm --; echo \"OK $f\""]
+              env:
+                - { name: PGUSER,     valueFrom: { secretKeyRef: { name: asvt-secrets, key: OWNER_USER } } }
+                - { name: PGPASSWORD, valueFrom: { secretKeyRef: { name: asvt-secrets, key: OWNER_PASSWORD } } }
+                - { name: PGDATABASE, valueFrom: { secretKeyRef: { name: asvt-secrets, key: POSTGRES_DB } } }
+              volumeMounts:
+                - { name: backups, mountPath: /backups }
+          volumes:
+            - name: backups
+              persistentVolumeClaim: { claimName: backups }

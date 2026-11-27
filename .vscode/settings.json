@@ -1,0 +1,9 @@
+{
+  // Какой Python использовать: тот, в который установлены библиотеки сайта (папка .venv внутри проекта).
+  "python.defaultInterpreterPath": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+  "files.exclude": { "**/__pycache__": true, "**/.pytest_cache": true, "**/.ruff_cache": true },
+  "editor.tabSize": 4,
+  "[javascript]": { "editor.tabSize": 2 },
+  "[html]": { "editor.tabSize": 2 },
+  "[css]": { "editor.tabSize": 2 }
+}

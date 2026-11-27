@@ -1,0 +1,35 @@
+# [(3) ЭТАП 3 Challenge — Kubernetes: запуск в кластере]
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: migrate
+  namespace: asvt
+spec:
+  backoffLimit: 6
+  template:
+    metadata:
+      labels: { db-client: "true" }
+    spec:
+      enableServiceLinks: false
+      restartPolicy: OnFailure
+      containers:
+        - name: migrate
+          image: asvt-backend:k8s
+          imagePullPolicy: IfNotPresent
+          command: ["python", "-m", "scripts.migrate"]
+          env:
+            - { name: POSTGRES_DB,     valueFrom: { secretKeyRef: { name: asvt-secrets, key: POSTGRES_DB } } }
+            - { name: OWNER_USER,      valueFrom: { secretKeyRef: { name: asvt-secrets, key: OWNER_USER } } }
+            - { name: OWNER_PASSWORD,  valueFrom: { secretKeyRef: { name: asvt-secrets, key: OWNER_PASSWORD } } }
+            - { name: APP_USER,        valueFrom: { secretKeyRef: { name: asvt-secrets, key: APP_USER } } }
+            - { name: APP_PASSWORD,    valueFrom: { secretKeyRef: { name: asvt-secrets, key: APP_PASSWORD } } }
+            - { name: REPORT_USER,     valueFrom: { secretKeyRef: { name: asvt-secrets, key: REPORT_USER } } }
+            - { name: REPORT_PASSWORD, valueFrom: { secretKeyRef: { name: asvt-secrets, key: REPORT_PASSWORD } } }
+            - { name: DB_HOST, value: db }
+            - { name: DB_DIR, value: /db }
+          volumeMounts:
+            - { name: sql, mountPath: /db }
+      volumes:
+        - name: sql
+          configMap:
+            name: asvt-sql

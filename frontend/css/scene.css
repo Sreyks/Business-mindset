@@ -1,0 +1,57 @@
+/* Сцена слева на странице входа: домики, от них и обратно идут провода — по ним бегут «заряды» тока и интернета.
+   Перенесена из старой страницы входа (минималистичная версия). Наведите на иконку — подсветка, нажмите — карточка. */
+.scene { --scene: #dcefff; --blue: #3668f2; --blue-l: #eaf0ff; --ink: #0f1b3d; --muted: #5b6785; }
+/* ───────── левая половина: сцена ───────── */
+  .scene{position:relative;overflow:hidden;background:var(--scene)}
+  .stage{position:absolute;inset:0;background:var(--scene)}
+  /* вся композиция чуть меньше: картинка, окна, свет и 3D лежат в одной «раме» с пропорциями картинки */
+  .art{position:absolute;inset:5% 6%;display:grid;place-items:center;container-type:size}
+  .frame{position:relative;aspect-ratio:1122/1402;width:min(100%,calc(100dvh * .72))}
+  @supports (width:1cqw){.frame{width:min(100cqw,calc(100cqh * 1122 / 1402))}}
+  .frame svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .photo{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none;
+         -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 4%,#000 96%,transparent);
+         -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 4%,#000 96%,transparent);mask-composite:intersect}
+
+  /* окна города: отдельные лёгкие слои, мигают только прозрачностью (её рисует видеокарта) */
+  .wins{position:absolute;inset:0;pointer-events:none}
+  .win{position:absolute;background:#ffdf9a;border-radius:1.5px;opacity:0;animation:twinkle var(--t,5s) ease-in-out var(--dl,0s) infinite}
+  @keyframes twinkle{0%,48%{opacity:0}60%{opacity:.9}70%{opacity:.3}80%{opacity:.85}100%{opacity:0}}
+
+  /* кабель под напряжением: ровное мягкое свечение, поверх бегут «заряды» */
+  .live{fill:none;stroke:#8fe3ff;stroke-width:13;stroke-linecap:round;stroke-linejoin:round;opacity:.2;pointer-events:none}
+  @keyframes breath{from{opacity:.1}to{opacity:.3}}
+  /* слой с 3D-иконками (three.js) */
+  .gl3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+
+  .scene-tag{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:15px;letter-spacing:.03em;color:#6a7da3;pointer-events:none}
+
+  /* интерактив сцены */
+  .node{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+  .zone{fill:url(#gZone);opacity:0;transition:opacity .35s;pointer-events:all}
+  .node:hover .zone,.node.on .zone{opacity:1}
+  .node:focus-visible .zone{opacity:1;stroke:#3668f2;stroke-width:3;stroke-dasharray:9 7}
+  .hit{fill:#000;fill-opacity:0;pointer-events:all}
+  .ripple{fill:none;stroke:#3a8cff;stroke-width:5;transform-box:fill-box;transform-origin:center;animation:ripple .9s ease-out forwards;pointer-events:none}
+  @keyframes ripple{from{transform:scale(.4);opacity:.9}to{transform:scale(var(--s,2.6));opacity:0}}
+  .hot{fill:none;stroke:#7fd8ff;stroke-width:17;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .35s;pointer-events:none}
+  .cab-hot .hot{opacity:.5}
+
+  .tip{position:absolute;z-index:5;max-width:210px;background:rgba(255,255,255,.97);border-radius:12px;padding:6px 11px;box-shadow:0 8px 24px rgba(20,50,110,.18),0 0 0 1px rgba(54,104,242,.1);opacity:0;transform:translateY(4px) scale(.97);pointer-events:none;transition:opacity .18s,transform .22s cubic-bezier(.2,.9,.3,1.2);color:var(--ink);white-space:nowrap}
+  .tip.show{opacity:1;transform:none}
+  .tip h3{margin:0;font-size:15px;font-weight:600;display:flex;align-items:flex-start;gap:8px;text-wrap:balance}
+  .tip h3::before{content:"";flex:none;margin-top:.45em;width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px rgba(54,104,242,.18)}
+  .tip p,.tip ul,.tip .note,.tip .more,.tip .x{display:none}
+  /* закреплённая карточка (после клика): чуть больше, но всё равно компактная */
+  .tip.pinned{pointer-events:auto;white-space:normal;width:250px;max-width:250px;padding:14px 16px 13px;border-radius:16px;text-align:left;text-wrap:pretty}
+  .tip.pinned h3{font-size:15px;margin:0 26px 6px 0}
+  .tip.pinned p{display:block;margin:0;font-size:15px;line-height:1.4;color:var(--muted);font-weight:300}
+  .tip.pinned ul{display:grid;margin:10px 0 0;padding:0;list-style:none;gap:7px;font-size:15px;line-height:1.3}
+  .tip li{display:flex;align-items:flex-start;gap:8px;text-wrap:pretty}
+  .tip li::before{content:"";flex:none;margin-top:1px;width:16px;height:16px;border-radius:50%;background:var(--blue-l) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 5.2l2 2L8 3' fill='none' stroke='%233668f2' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/9px no-repeat}
+  .tip.pinned .note{display:block;margin-top:10px;font-size:15px;color:#8b97b5}
+  .tip.pinned .x{display:block;position:absolute;top:7px;right:7px;width:24px;height:24px;border:0;border-radius:7px;background:transparent;color:var(--muted);cursor:pointer;font-size:17px;line-height:1}
+  .tip .x:hover{background:#eef2fb}
+  @media (prefers-reduced-motion:reduce){.tip,.zone{transition:none}}
+
+  

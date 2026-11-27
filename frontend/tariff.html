@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Смена тарифа — личный кабинет АСВТ</title>
+<script src="js/app-mode.js"></script><script src="js/theme-init.js"></script>
+<link rel="icon" href="img/asvt-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="geologica.css">
+<link rel="stylesheet" href="css/site.css?v=8">
+<link rel="stylesheet" href="css/glass.css?v=3">
+<link rel="stylesheet" href="css/cabinet.css?v=21">
+</head>
+<!-- ЛИЧНЫЙ КАБИНЕТ · СМЕНА ТАРИФА. Страница открывается с адресом tariff.html?code=КОД_ТАРИФА (код берётся из списка «Тарифы»).
+     Показывает «было → станет», когда начнётся новая цена и хватит ли денег, и отправляет заявку оператору.
+     Текст заявки — тот же, что и раньше: «Перейти на тариф «…» (КОД)» — его читает рабочее место оператора. -->
+<body data-area="cabinet" data-page="tariff">
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header class="top" id="top"></header>
+
+<main id="main" class="cab" aria-busy="true">
+  <header class="cab-head">
+    <a class="back" href="services.html" id="back"><span id="back-ico"></span>Все тарифы</a>
+    <h1>Смена тарифа</h1>
+    <p data-f="lead">Загружаем тариф…</p>
+  </header>
+
+  <div class="blocks" id="stage">
+    <!-- БЛОК 1 · что изменится -->
+    <section class="blk w7 gb-glass" aria-labelledby="c-title" id="compare">
+      <div class="blk-name"><h2 id="c-title">Что изменится</h2></div>
+      <div class="tbl-scroll"><table class="cmp" id="cmp"></table></div>
+      <p class="state" id="effect" role="status" hidden></p>
+      <div class="acts">
+        <button class="cbtn cbtn-main cbtn-big" type="button" id="send">Отправить заявку</button>
+        <a class="cbtn cbtn-big" href="services.html">Выбрать другой</a>
+      </div>
+    </section>
+
+    <!-- БЛОК 2 · другие тарифы, чтобы не возвращаться назад -->
+    <section class="blk w5 gb-glass" aria-labelledby="c-other">
+      <div class="blk-name"><h2 id="c-other">Другие тарифы</h2></div>
+      <ul class="rows other" id="other"></ul>
+    </section>
+  </div>
+</main>
+
+<script src="js/liquid-nav.js?v=7"></script>
+<script type="module" src="js/cab/tariff.js"></script>
+</body>
+</html>

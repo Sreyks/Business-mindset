@@ -1,0 +1,15 @@
+# [(3) ЭТАП 3 Challenge — Kubernetes: запуск в кластере]
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: asvt
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: asvt.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service: { name: web, port: { number: 80 } }

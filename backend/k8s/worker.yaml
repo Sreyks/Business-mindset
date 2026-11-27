@@ -1,0 +1,44 @@
+# [(3) ЭТАП 3 Challenge — Kubernetes: запуск в кластере]
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker
+  labels: { app: worker }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: worker }
+  template:
+    metadata:
+      labels: { app: worker, db-client: "true", redis-client: "true" }
+    spec:
+      enableServiceLinks: false
+      securityContext: { runAsNonRoot: true, runAsUser: 1000, seccompProfile: { type: RuntimeDefault } }
+      initContainers:
+        - name: wait-schema
+          image: asvt-backend:k8s
+          imagePullPolicy: IfNotPresent
+          command: ["python", "-c", "import time, psycopg\nfrom app.db import conninfo\nfor _ in range(150):\n    try:\n        psycopg.connect(conninfo('APP_USER','APP_PASSWORD')).execute('SELECT 1 FROM usage_daily LIMIT 1')\n        raise SystemExit(0)\n    except psycopg.Error:\n        time.sleep(2)\nraise SystemExit('схема базы не готова')"]
+          env: &appenv
+            - { name: POSTGRES_DB,    valueFrom: { secretKeyRef: { name: asvt-secrets, key: POSTGRES_DB } } }
+            - { name: APP_USER,       valueFrom: { secretKeyRef: { name: asvt-secrets, key: APP_USER } } }
+            - { name: APP_PASSWORD,   valueFrom: { secretKeyRef: { name: asvt-secrets, key: APP_PASSWORD } } }
+            - { name: REDIS_PASSWORD, valueFrom: { secretKeyRef: { name: asvt-secrets, key: REDIS_PASSWORD } } }
+            - { name: REDIS_URL, value: "redis://:$(REDIS_PASSWORD)@redis:6379/0" }
+            - { name: DB_HOST, value: db }
+            - { name: TZ, value: Europe/Moscow }
+      containers:
+        - name: worker
+          image: asvt-backend:k8s
+          imagePullPolicy: IfNotPresent
+          command: ["python", "-m", "app.worker"]
+          env: *appenv
+          securityContext: { allowPrivilegeEscalation: false, capabilities: { drop: ["ALL"] } }
+          livenessProbe:   # worker каждые 5 с отмечается в Redis; нет отметки — Kubernetes перезапустит
+            exec:
+              command: ["python", "-c", "import os,redis,sys; sys.exit(0 if redis.Redis.from_url(os.environ['REDIS_URL']).get('asvt:worker:heartbeat') else 1)"]
+            initialDelaySeconds: 20
+            periodSeconds: 20
+          resources:
+            requests: { cpu: 50m, memory: 96Mi }
+            limits: { memory: 256Mi }

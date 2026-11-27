@@ -1,0 +1,67 @@
+/* Личный кабинет: краски двух тем и «стеклянная» подложка.
+   ОДНО место, где живут все цвета кабинета. Нужен другой цвет — меняй переменную здесь, а не в блоках.
+   Тема переключается атрибутом data-theme у <html> (ставит js/theme-init.js и кнопка-солнышко в шапке).
+   Правило: любой блок кабинета красится только переменными --c-*, тогда обе темы работают сами. */
+
+/* ---------- светлая тема (по умолчанию) ---------- */
+body[data-area="cabinet"] {
+  --c-bg: #e6edff;                      /* фон страницы */
+  --c-ink: #0b132b;                     /* основной текст */
+  --c-soft: #46506b;                    /* второстепенный текст (контраст на светлом выше 4,5) */
+  --c-line: rgba(11, 19, 43, .14);      /* тонкие линии и рамки */
+  --c-glass: rgba(255, 255, 255, .58);  /* заливка стеклянного блока */
+  --c-solid: #ffffff;                   /* та же заливка без прозрачности — для слабых компьютеров */
+  --c-edge: rgba(255, 255, 255, .7);    /* светлая кромка сверху блока */
+  --c-shadow: rgba(30, 60, 140, .38);
+  --c-main: #3668f2;  --c-main-ink: #fff;       /* главная кнопка */
+  --c-link: #2e55c2;
+  --c-ok: #17693f;    --c-ok-bg: rgba(23, 105, 63, .12);    /* «всё в порядке» */
+  --c-warn: #8a5300;  --c-warn-bg: rgba(200, 120, 0, .16);  /* «обратите внимание» */
+  --c-bad: #b42318;   --c-bad-bg: rgba(180, 35, 24, .12);   /* «проблема» */
+  --c-btn: rgba(255, 255, 255, .7); --c-btn-hover: #fff; --c-btn-ink: #0b132b;
+  --c-field: rgba(255, 255, 255, .85);  /* поля ввода */
+  --c-drawer: rgba(255, 255, 255, .82); /* шапка, меню, окна */
+  --c-scrim: rgba(20, 30, 60, .4);      /* затемнение под окном */
+  --c-blob1: rgba(120, 160, 255, .7); --c-blob2: rgba(120, 220, 255, .5); --c-blob3: rgba(190, 150, 255, .42);
+  color: var(--c-ink); background: var(--c-bg);
+}
+/* ---------- тёмная тема ---------- */
+:root[data-theme="dark"] body[data-area="cabinet"] {
+  --c-bg: #060d18; --c-ink: #ffffff; --c-soft: #c3cfe6; --c-line: rgba(255, 255, 255, .16);
+  --c-glass: rgba(143, 178, 255, .13); --c-solid: #111b30; --c-edge: rgba(255, 255, 255, .28); --c-shadow: rgba(0, 0, 0, .7);
+  --c-main: #4f7dff; --c-main-ink: #fff; --c-link: #bcd6ff;
+  --c-ok: #8be0ae;   --c-ok-bg: rgba(139, 224, 174, .14);
+  --c-warn: #ffd48a; --c-warn-bg: rgba(255, 212, 138, .14);
+  --c-bad: #ffb4a8;  --c-bad-bg: rgba(255, 180, 168, .14);
+  --c-btn: rgba(255, 255, 255, .14); --c-btn-hover: rgba(255, 255, 255, .26); --c-btn-ink: #ffffff;
+  --c-field: rgba(255, 255, 255, .1);
+  --c-drawer: rgba(10, 20, 42, .84); --c-scrim: rgba(0, 0, 0, .6);
+  --c-blob1: rgba(54, 104, 242, .7); --c-blob2: rgba(31, 182, 255, .36); --c-blob3: rgba(106, 61, 240, .5);
+}
+:root { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+/* мягкие цветные пятна позади всего: без них стеклу нечего размывать */
+body[data-area="cabinet"]::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(38% 46% at 8% 10%, var(--c-blob1), transparent 70%),
+    radial-gradient(34% 44% at 94% 20%, var(--c-blob2), transparent 70%),
+    radial-gradient(44% 52% at 60% 110%, var(--c-blob3), transparent 70%);
+}
+
+/* ---------- стеклянный блок: единственный «материал» кабинета ---------- */
+.gb-glass {
+  border: 1px solid var(--c-line); border-radius: 28px; color: var(--c-ink);
+  background: var(--c-glass);
+  -webkit-backdrop-filter: blur(12px) saturate(1.15); backdrop-filter: blur(12px) saturate(1.15);
+  box-shadow: inset 0 1px 0 var(--c-edge), 0 24px 56px -32px var(--c-shadow);
+}
+/* Лёгкий режим. Размытие фона — самая дорогая для видеокарты часть страницы.
+   Если человек просил «меньше прозрачности» или браузер размытие не умеет — блок становится обычным, непрозрачным. */
+@media (prefers-reduced-transparency: reduce) {
+  .gb-glass { background: var(--c-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .gb-glass { background: var(--c-solid); }
+}

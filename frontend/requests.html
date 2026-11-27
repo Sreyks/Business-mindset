@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Заявки — личный кабинет АСВТ</title>
+<script src="js/app-mode.js"></script><script src="js/theme-init.js"></script>
+<link rel="icon" href="img/asvt-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="geologica.css">
+<link rel="stylesheet" href="css/site.css?v=8">
+<link rel="stylesheet" href="css/glass.css?v=3">
+<link rel="stylesheet" href="css/cabinet.css?v=24">
+<link rel="stylesheet" href="css/admin-work.css">
+</head>
+<!-- ЛИЧНЫЙ КАБИНЕТ · ЗАЯВКИ. Сообщить о проблеме и увидеть, на каком этапе каждая заявка.
+     Заявка — строка в таблице requests. Оператор видит её в рабочем месте (/admin), отвечает и меняет статус:
+     new (принята) → in_work (в работе) → done (выполнена) или rejected (отклонена). -->
+<body data-area="cabinet" data-page="requests">
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header class="top" id="top"></header>
+
+<main id="main" class="cab" aria-busy="true">
+  <header class="cab-head">
+    <h1>Заявки</h1>
+    <p>Что-то не работает или нужен мастер — напишите. Здесь видно, на каком этапе каждая заявка и что ответил оператор.</p>
+  </header>
+
+  <div class="blocks">
+
+    <!-- БЛОК 1 · новая заявка -->
+    <section class="blk w5 gb-glass" aria-labelledby="r-new" id="new">
+      <div class="blk-name"><h2 id="r-new">Новая заявка</h2></div>
+      <form class="cform" id="req-form" novalidate>
+        <fieldset class="cfld"><legend>Что случилось</legend>
+          <div class="tiles" id="req-types" role="radiogroup" aria-label="Что случилось"></div></fieldset>
+        <label class="cfld"><span>Подробности</span>
+          <textarea class="cin" id="req-text" name="text" maxlength="1500" placeholder="Например: с вечера нет интернета, на роутере мигает красная лампочка" aria-describedby="req-err"></textarea></label>
+        <fieldset class="cfld"><legend>Когда удобно, чтобы позвонили или приехали</legend>
+          <div class="seg" id="req-when" role="radiogroup" aria-label="Когда удобно"></div></fieldset>
+        <p class="msg err" id="req-err" role="alert"></p>
+        <button class="cbtn cbtn-main cbtn-big" type="submit" id="req-send">Отправить заявку</button>
+      </form>
+    </section>
+
+    <!-- БЛОК 2 · мои заявки -->
+    <section class="blk w7 gb-glass" aria-labelledby="r-list">
+      <div class="blk-name"><h2 id="r-list">Мои заявки</h2><span class="tag" id="req-count" hidden></span></div>
+      <div id="reqs" aria-live="polite"></div>
+      <div class="acts acts-more" id="req-more"></div>
+    </section>
+
+  </div>
+</main>
+
+<script src="js/liquid-nav.js?v=6"></script>
+<script type="module" src="js/cab/requests.js?v=1"></script>
+</body>
+</html>

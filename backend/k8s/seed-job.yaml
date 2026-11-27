@@ -1,0 +1,33 @@
+# [(3) ЭТАП 3 Challenge — Kubernetes: запуск в кластере]
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: seed
+  namespace: asvt
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 600
+  template:
+    metadata:
+      labels: { db-client: "true", redis-client: "true" }
+    spec:
+      enableServiceLinks: false
+      restartPolicy: Never
+      containers:
+        - name: seed
+          image: asvt-backend:k8s
+          imagePullPolicy: IfNotPresent
+          command: ["python", "-m", "scripts.seed_fake", "--count", "100", "--reset"]
+          env:
+            - { name: POSTGRES_DB,    valueFrom: { secretKeyRef: { name: asvt-secrets, key: POSTGRES_DB } } }
+            - { name: OWNER_USER,     valueFrom: { secretKeyRef: { name: asvt-secrets, key: OWNER_USER } } }
+            - { name: OWNER_PASSWORD, valueFrom: { secretKeyRef: { name: asvt-secrets, key: OWNER_PASSWORD } } }
+            - { name: APP_USER,       valueFrom: { secretKeyRef: { name: asvt-secrets, key: APP_USER } } }
+            - { name: APP_PASSWORD,   valueFrom: { secretKeyRef: { name: asvt-secrets, key: APP_PASSWORD } } }
+            - { name: PASSPORT_KEY,   valueFrom: { secretKeyRef: { name: asvt-secrets, key: PASSPORT_KEY } } }
+            - { name: DB_HOST, value: db }
+          volumeMounts:
+            - { name: out, mountPath: /srv/data }
+      volumes:
+        - name: out
+          emptyDir: {}

@@ -1,0 +1,5 @@
+# [(3) ЭТАП 3 Challenge — Kubernetes: запуск в кластере]
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: asvt

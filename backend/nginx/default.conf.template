@@ -1,0 +1,80 @@
+# [(2) ЭТАП 2 Advanced — Web UI, Redis, worker, Docker: nginx, «приёмная» сайта]
+
+limit_req_status 429;   # слишком часто — честный ответ «429», а не «503 сервер сломан»
+limit_req_zone $binary_remote_addr zone=login:10m rate=30r/m;
+limit_req_zone $binary_remote_addr zone=api:10m   rate=20r/s;
+
+map $http_upgrade $connection_upgrade { default upgrade; '' close; }
+
+server {
+    listen 80;
+    server_name _;
+    client_max_body_size 15m;  # до 3 вложений по 3 МиБ; JSON в base64 увеличивает запрос
+    resolver ${NGINX_RESOLVER} valid=5s ipv6=off;
+    server_tokens off;
+
+    root /usr/share/nginx/html;
+    index index.html;
+    charset utf-8;
+
+    gzip on;
+    gzip_comp_level 5;
+    gzip_min_length 512;
+    gzip_types text/css application/javascript application/json image/svg+xml text/plain;
+
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "DENY" always;
+    add_header Referrer-Policy "same-origin" always;
+    add_header Cross-Origin-Opener-Policy "same-origin" always;
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()" always;
+    add_header Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'" always;
+
+    location = /nginx-health { access_log off; default_type text/plain; return 200 "ok\n"; }
+
+    location = /api/login        { limit_req zone=login burst=10 nodelay; include /etc/nginx/conf.d/proxy.inc; }
+    location = /api/mobile/login { limit_req zone=login burst=10 nodelay; include /etc/nginx/conf.d/proxy.inc; }
+
+    location = /api/cabinet/stream {
+        proxy_buffering off;
+        proxy_cache off;
+        proxy_read_timeout 1h;
+        include /etc/nginx/conf.d/proxy.inc;
+    }
+
+    # живая лента заявок для сотрудников: тоже SSE, без буфера
+    location = /api/admin/stream {
+        proxy_buffering off;
+        proxy_cache off;
+        proxy_read_timeout 1h;
+        include /etc/nginx/conf.d/proxy.inc;
+    }
+
+    location = /api/metrics { allow 127.0.0.1; allow 172.16.0.0/12; deny all; include /etc/nginx/conf.d/proxy.inc; }
+
+    location /api/ { limit_req zone=api burst=40 nodelay; include /etc/nginx/conf.d/proxy.inc; }
+
+    location /download/ {
+        alias /usr/share/nginx/downloads/;
+        add_header Content-Disposition "attachment" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        autoindex off;
+    }
+
+    location ~* \.(css|js|svg|png|webp|woff2|webmanifest)$ {
+        add_header Cache-Control "no-cache";      # браузер каждый раз спрашивает «файл изменился?» (дёшево, ETag): правки видны сразу
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'" always;
+        try_files $uri =404;
+    }
+    location / {
+        add_header Cache-Control "no-cache";
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header X-Frame-Options "DENY" always;
+        add_header Referrer-Policy "same-origin" always;
+        add_header Cross-Origin-Opener-Policy "same-origin" always;
+        add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()" always;
+        add_header Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'" always;
+        try_files $uri $uri.html $uri/ =404;
+    }
+    error_page 404 /404.html;
+}

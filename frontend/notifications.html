@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Уведомления — личный кабинет АСВТ</title>
+<script src="js/app-mode.js"></script><script src="js/theme-init.js"></script>
+<link rel="icon" href="img/asvt-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="geologica.css">
+<link rel="stylesheet" href="css/site.css?v=8">
+<link rel="stylesheet" href="css/glass.css?v=3">
+<link rel="stylesheet" href="css/cabinet.css?v=20">
+</head>
+<!-- ЛИЧНЫЙ КАБИНЕТ · УВЕДОМЛЕНИЯ. Сообщения от оператора и системы: платёж зачислен, заявка выполнена, тариф изменён.
+     Их создаёт фоновый обработчик worker (backend/app/worker.py) — он читает события из очереди Redis. -->
+<body data-area="cabinet" data-page="notifications">
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header class="top" id="top"></header>
+
+<main id="main" class="cab" aria-busy="true">
+  <header class="cab-head">
+    <a class="back" href="cabinet.html">← В кабинет</a>
+    <h1>Уведомления</h1>
+    <p data-f="summary">Загружаем…</p>
+  </header>
+
+  <div class="blocks">
+    <section class="blk gb-glass" aria-label="Список уведомлений">
+      <div id="notes" aria-live="polite"></div>
+    </section>
+  </div>
+</main>
+
+<script src="js/liquid-nav.js?v=6"></script>
+<script type="module" src="js/cab/notifications.js?v=1"></script>
+</body>
+</html>

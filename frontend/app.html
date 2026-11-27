@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="АСВТ">
+<title>АСВТ</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/asvt-logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/app-192.png">
+<link rel="stylesheet" href="geologica.css">
+<link rel="stylesheet" href="css/site.css?v=8">
+<link rel="stylesheet" href="css/login.css?v=3">
+<link rel="stylesheet" href="css/appshell.css?v=2">
+</head>
+<!-- ПРИЛОЖЕНИЕ АСВТ. Одна страница на трёх экранах; какой показан — решает js/app.js.
+     1) Заставка: белый фон, значок по центру. Анимация (та же, что слева сверху на главной странице сайта) играет САМА, без нажатия; потом значок остаётся на месте, внизу крутилка.
+     2) Вход и регистрация: по паролю, а также кнопки «Сбер ID» и «Госуслуги». После входа — белый экран загрузки с той же анимацией.
+     3) Дальше открывается личный кабинет (cabinet.html). Главной страницы сайта в приложении нет.
+     Установленное на телефон или компьютер (PWA) и окно десктопной версии открывают именно этот адрес: /app. -->
+<body class="app">
+
+<main class="ld ld-splash scr" id="splash" aria-label="АСВТ" role="status">
+  <div class="ld-box"><img class="ld-still" src="img/asvt-logo.svg" alt="" width="120" height="120" draggable="false"><span class="ld-anim" id="sp-anim" aria-hidden="true"></span></div>
+  <p class="ld-text" id="sp-text"></p>
+  <span class="ld-spin"></span>
+</main>
+
+<main class="scr au" id="auth" hidden aria-label="Вход в личный кабинет">
+  <div class="au-card">
+    <div class="au-brand">
+      <button class="au-logo" id="au-logo" type="button" aria-label="Проиграть анимацию логотипа">
+        <img src="img/asvt-logo.svg" alt="" width="84" height="84" draggable="false">
+        <span class="au-anim" id="au-anim" aria-hidden="true"></span>
+      </button>
+      <div><b>АСВТ</b><small>личный кабинет</small></div>
+    </div>
+
+    <h1 id="lg-title">Добро пожаловать</h1>
+    <p class="lg-lead" id="lg-lead">Войдите, чтобы посмотреть баланс и платежи, сменить тариф или оставить заявку.</p>
+
+    <div class="lg-tabs" role="tablist" aria-label="Вход или регистрация" data-on="in">
+      <button class="lg-tab" id="tab-in" type="button" role="tab" aria-selected="true">Вход</button>
+      <button class="lg-tab" id="tab-up" type="button" role="tab" aria-selected="false" tabindex="-1">Регистрация</button>
+    </div>
+
+    <!-- вход -->
+    <form class="lg-form in" id="form-in" novalidate>
+      <div class="lg-fld"><label for="in-email">Почта или номер договора</label>
+        <div class="lg-inp"><input id="in-email" name="login" autocomplete="username" inputmode="email" autocapitalize="none" placeholder="name@example.ru или 123456"></div></div>
+      <div class="lg-fld"><label for="in-pass">Пароль</label>
+        <div class="lg-inp pw"><input id="in-pass" name="password" type="password" autocomplete="current-password" placeholder="Введите пароль">
+          <button class="lg-eye" type="button" data-eye="in-pass" aria-label="Показать пароль"></button></div></div>
+      <div class="lg-row"><span></span><button class="lg-link" type="button" id="forgot">Забыли пароль?</button></div>
+      <p class="lg-err" role="alert"></p>
+      <button class="lg-submit" type="submit">Войти</button>
+      <div class="lg-or">или</div>
+      <div class="lg-alt">
+        <button type="button" data-id="sber"><span class="dot"></span>Сбер ID</button>
+        <button type="button" data-id="gosuslugi"><span class="dot g"></span>Госуслуги</button>
+      </div>
+      <p class="lg-note" id="in-note" role="status"></p>
+    </form>
+
+    <!-- регистрация -->
+    <form class="lg-form" id="form-up" novalidate hidden>
+      <div class="lg-fld"><label for="up-name">Имя</label>
+        <div class="lg-inp"><input id="up-name" name="name" autocomplete="name" placeholder="Как к вам обращаться" maxlength="120"></div></div>
+      <div class="lg-fld"><label for="up-email">Почта</label>
+        <div class="lg-inp"><input id="up-email" name="email" type="email" autocomplete="email" autocapitalize="none" placeholder="name@example.ru"></div></div>
+      <div class="lg-fld"><label for="up-pass">Пароль</label>
+        <div class="lg-inp pw"><input id="up-pass" name="password" type="password" autocomplete="new-password" placeholder="Не короче 8 символов">
+          <button class="lg-eye" type="button" data-eye="up-pass" aria-label="Показать пароль"></button></div>
+        <div class="lg-meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <p class="lg-hint" id="up-hint" aria-live="polite"></p></div>
+      <label class="lg-check"><input type="checkbox" id="up-agree"><span>Согласен с условиями обслуживания и обработкой персональных данных</span></label>
+      <p class="lg-err" role="alert"></p>
+      <p class="lg-ok" role="status" hidden></p>
+      <button class="lg-submit" type="submit">Создать аккаунт</button>
+      <div class="lg-or">или</div>
+      <div class="lg-alt">
+        <button type="button" data-id="sber"><span class="dot"></span>Сбер ID</button>
+        <button type="button" data-id="gosuslugi"><span class="dot g"></span>Госуслуги</button>
+      </div>
+      <p class="lg-note" id="up-note" role="status"></p>
+    </form>
+
+    <button class="lg-link au-install" id="install" type="button" hidden>Установить приложение на устройство</button>
+  </div>
+</main>
+
+<script type="module" src="js/app.js?v=2"></script>
+</body>
+</html>
