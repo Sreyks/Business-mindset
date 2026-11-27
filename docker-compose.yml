@@ -1,0 +1,151 @@
+# [(2) ЭТАП 2 Advanced — Web UI, Redis, worker, Docker: Docker Compose, запуск всего вместе]
+
+name: asvt
+
+x-app-env: &app_env
+  POSTGRES_DB: ${POSTGRES_DB}
+  APP_USER: ${APP_USER}
+  APP_PASSWORD: ${APP_PASSWORD}
+  REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
+  PASSPORT_KEY: ${PASSPORT_KEY}
+  TZ: Europe/Moscow
+
+x-owner-env: &owner_env
+  POSTGRES_DB: ${POSTGRES_DB}
+  OWNER_USER: ${OWNER_USER}
+  OWNER_PASSWORD: ${OWNER_PASSWORD}
+  APP_USER: ${APP_USER}
+  APP_PASSWORD: ${APP_PASSWORD}
+  REPORT_USER: ${REPORT_USER}
+  REPORT_PASSWORD: ${REPORT_PASSWORD}
+  REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
+  PASSPORT_KEY: ${PASSPORT_KEY}
+  TZ: Europe/Moscow
+
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${OWNER_USER}
+      POSTGRES_PASSWORD: ${OWNER_PASSWORD}
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256 --locale-provider=icu --icu-locale=ru-RU"
+      TZ: Europe/Moscow
+    command: ["postgres", "-c", "timezone=Europe/Moscow", "-c", "log_min_duration_statement=500"]
+    volumes:
+      - pgdata:/var/lib/postgresql
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["sh", "-c", "exec redis-server --requirepass \"$$REDIS_PASSWORD\" --appendonly yes --maxmemory 128mb --maxmemory-policy allkeys-lru"]
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+    volumes:
+      - redisdata:/data
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" --no-auth-warning ping | grep -q PONG"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    build: ./backend
+    image: asvt-backend
+    command: ["python", "-m", "scripts.migrate"]
+    environment: *owner_env
+    volumes:
+      - ./backend/db:/db:ro
+    networks: [backend]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    image: asvt-backend
+    restart: unless-stopped
+    environment: *app_env
+    deploy:
+      replicas: 2
+    networks: [backend]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  worker:
+    image: asvt-backend
+    restart: unless-stopped
+    command: ["python", "-m", "app.worker"]
+    environment: *app_env
+    healthcheck:   # worker каждые 5 секунд отмечается в Redis; нет отметки 30 секунд — «нездоров»
+      test: ["CMD", "python", "-c", "import os,redis,sys; sys.exit(0 if redis.Redis.from_url(os.environ['REDIS_URL']).get('asvt:worker:heartbeat') else 1)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    networks: [backend]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    environment:
+      API_HOST: api
+    ports:
+      - "127.0.0.1:${WEB_PORT}:80"
+    volumes:
+      - ./backend/nginx/default.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./backend/nginx/proxy.inc.template:/etc/nginx/templates/proxy.inc.template:ro
+      - ./backend/nginx/16-asvt-resolver.envsh:/docker-entrypoint.d/16-asvt-resolver.envsh:ro
+      - ./frontend:/usr/share/nginx/html:ro
+      - ./downloads:/usr/share/nginx/downloads:ro
+    networks: [backend]
+    depends_on: [api]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/nginx-health | grep -q ok"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+
+  tools:
+    build:
+      context: ./backend
+      args:
+        DEV: "1"
+    image: asvt-backend-dev
+    profiles: ["tools"]
+    environment: *owner_env
+    volumes:
+      - ./backend/db:/db:ro
+      - ./data:/srv/data
+    networks: [backend]
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+networks:
+  backend:
+
+volumes:
+  pgdata:
+  redisdata:

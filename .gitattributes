@@ -1,0 +1,14 @@
+# Переводы строк: всегда LF. Иначе на Windows Git подменяет их на CRLF и shell-скрипты/nginx в Docker ломаются.
+* text=auto eol=lf
+*.envsh text eol=lf
+*.sh text eol=lf
+*.template text eol=lf
+*.sql text eol=lf
+Dockerfile text eol=lf
+*.yml text eol=lf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.vbs text eol=crlf
+*.woff2 binary
+*.webp binary
+*.apk binary
