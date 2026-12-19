@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Обзор — личный кабинет АСВТ</title>
+<script src="js/app-mode.js"></script><script src="js/theme-init.js"></script><!-- ставит светлую/тёмную тему до отрисовки, чтобы не мигало -->
+<link rel="icon" href="img/asvt-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="geologica.css">
+<link rel="stylesheet" href="css/site.css?v=8">
+<link rel="stylesheet" href="css/glass.css?v=3">
+<link rel="stylesheet" href="css/cabinet.css?v=20">
+</head>
+<!-- ЛИЧНЫЙ КАБИНЕТ · ОБЗОР. Главный экран абонента. Отвечает на три вопроса: сколько денег, какой тариф, сколько и когда платить.
+     Здесь только КАРКАС из блоков. Цифры подставляет js/cab/overview.js из ответа сервера (GET /api/cabinet).
+     Ячейка для цифры помечена data-f="имя": пока данные едут, в ней стоит прочерк. -->
+<body data-area="cabinet" data-page="overview">
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header class="top" id="top"></header><!-- шапку рисует js/cab/shell.js — она одна на все страницы кабинета -->
+
+<main id="main" class="cab" aria-busy="true">
+  <header class="cab-head">
+    <h1 data-f="hello">Здравствуйте!</h1>
+    <p data-f="where">Загружаем ваш договор…</p>
+  </header>
+
+  <!-- НОВЫЙ АБОНЕНТ (договор без тарифа): вместо счёта и списаний — выбор тарифа. Рисует js/cab/onboard.js -->
+  <div class="blocks" id="onboard" hidden></div>
+  <div class="blocks" id="main-blocks">
+
+    <!-- БЛОК 1 · СЧЁТ. Самый важный: сумма, хватит ли денег, когда и сколько спишется, кнопка «Пополнить» -->
+    <section class="blk w7 gb-glass" aria-labelledby="b-money">
+      <h2 class="label" id="b-money">На счёте</h2>
+      <p class="sum" data-f="balance">—</p>
+      <p class="state" id="money-state" role="status" hidden></p>
+      <ul class="next" id="money-next" aria-label="Ближайшие списания"></ul>
+      <div class="acts">
+        <a class="cbtn cbtn-main cbtn-big" id="pay-btn" href="payment.html">Пополнить счёт</a>
+        <a class="cbtn cbtn-big" href="payments.html">История платежей</a>
+      </div>
+    </section>
+
+    <!-- БЛОК 2 · ТАРИФ И УСЛУГИ. Название тарифа, скорость и из чего складывается плата за месяц -->
+    <section class="blk w5 gb-glass" aria-labelledby="b-tariff">
+      <div class="blk-name"><h2 id="b-tariff">Тариф и услуги</h2></div>
+      <p class="big" data-f="tariff">—</p>
+      <p class="under" data-f="speed"></p>
+      <dl class="kv" id="fee-list"></dl>
+      <div class="acts acts-tight">
+        <a class="cbtn cbtn-main" href="services.html">Сменить тариф</a>
+        <a class="cbtn" href="speed.html">Проверить скорость</a>
+      </div>
+    </section>
+
+    <!-- БЛОК 3 · ПОСЛЕДНИЕ ОПЕРАЦИИ. Пять последних строк истории денег -->
+    <section class="blk w7 gb-glass" aria-labelledby="b-ops">
+      <div class="blk-name"><h2 id="b-ops">Последние операции</h2><a class="link" href="payments.html">Все платежи</a></div>
+      <ul class="rows" id="ops"></ul>
+    </section>
+
+    <!-- БЛОК 4 · ДОГОВОР. Номер, адрес, контакты — чтобы не искать бумаги -->
+    <section class="blk w5 gb-glass" aria-labelledby="b-contract">
+      <div class="blk-name"><h2 id="b-contract">Договор</h2><span class="tag" id="contract-tag" hidden></span></div>
+      <dl class="kv">
+        <div><dt>Номер</dt><dd data-f="number">—</dd></div>
+        <div><dt>Заключён</dt><dd data-f="signed">—</dd></div>
+        <div><dt>Адрес подключения</dt><dd data-f="address">—</dd></div>
+        <div><dt>Телефон</dt><dd data-f="phone">—</dd></div>
+        <div><dt>Почта</dt><dd data-f="email">—</dd></div>
+      </dl>
+    </section>
+
+    <!-- БЛОК 5 · ЗАЯВКИ. Что сейчас в работе у оператора и кнопка «сообщить о проблеме» -->
+    <section class="blk gb-glass" aria-labelledby="b-req">
+      <div class="blk-name"><h2 id="b-req">Заявки</h2><a class="link" href="requests.html">Все заявки</a></div>
+      <div id="reqs"></div>
+      <div class="acts"><a class="cbtn" href="requests.html#new">Сообщить о проблеме</a></div>
+    </section>
+
+  </div>
+</main>
+
+<script src="js/liquid-nav.js?v=6"></script>
+<script type="module" src="js/cab/overview.js?v=1"></script>
+</body>
+</html>

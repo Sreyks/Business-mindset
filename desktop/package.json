@@ -1,0 +1,20 @@
+{
+  "name": "asvt-desktop",
+  "version": "1.0.0",
+  "description": "Десктопное приложение АСВТ — окно с личным кабинетом абонента (учебный проект, вымышленные данные)",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "npx --yes electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0"
+  },
+  "build": {
+    "appId": "ru.asvt.desktop",
+    "productName": "АСВТ",
+    "files": ["main.js", "icon.png"],
+    "win": { "target": "portable", "icon": "icon.png" }
+  }
+}

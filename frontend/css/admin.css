@@ -1,0 +1,72 @@
+/* [(0) НЕ ДЛЯ МЕНЯ СЕЙЧАС — дизайн и внешний вид] */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--space-4); }
+.stat { display: grid; gap: 2px; }
+.stat .k { color: var(--ink-2); font-size: var(--text-s); font-weight: 600; }
+.stat .v { font-size: var(--text-2xl); font-weight: 650; line-height: 1.1; }
+.stat.alert .v { color: var(--bad); }
+
+/* Кнопки управления в таблице сотрудников переносятся на новую строку, а не уезжают за край экрана */
+.acts { display: flex; flex-wrap: wrap; gap: 6px; min-width: 140px; max-width: 180px; }
+.acts .input.small { flex: 1 1 100%; min-width: 0; width: 100%; }
+.t td { overflow-wrap: break-word; }
+.t td:first-child { min-width: 150px; }
+.toolbar { display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap; margin-bottom: var(--space-4); }
+.toolbar .search { flex: 1 1 260px; }
+
+.table-wrap { overflow-x: auto; margin: 0 calc(var(--space-5) * -1); padding: 0 var(--space-5); }
+table.t { width: 100%; border-collapse: collapse; min-width: 520px; }
+.t th { text-align: left; font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-3); padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--line); white-space: nowrap; }
+.t td { padding: var(--space-3); border-bottom: 1px solid var(--line); vertical-align: middle; }
+.t tr.row { cursor: pointer; transition: background var(--dur-1); }
+.t tr.row:hover, .t tr.row:focus-visible { background: var(--surface-2); outline: none; }
+.t td.r, .t th.r { text-align: right; }
+.t .neg { color: var(--bad); font-weight: 650; }
+
+.drawer { position: fixed; inset: 0 0 0 auto; z-index: 60; width: min(560px, 100%); background: var(--surface); box-shadow: var(--shadow-2); overflow-y: auto; padding: var(--space-5); display: grid; gap: var(--space-4); align-content: start; animation: slide var(--dur-3) var(--ease-out); }
+.drawer-scrim { position: fixed; inset: 0; z-index: 59; background: var(--scrim); animation: fade var(--dur-2); }
+@keyframes slide { from { transform: translateX(40px); opacity: 0; } }
+@keyframes fade { from { opacity: 0; } }
+.drawer h2 { font-size: var(--text-l); }
+.drawer-head { display: flex; justify-content: space-between; gap: var(--space-3); align-items: start; }
+.drawer .card { box-shadow: none; padding: var(--space-4); }
+.pass { font-family: var(--font-num); font-variant-numeric: tabular-nums; background: var(--warn-soft); color: var(--warn); border-radius: var(--r-m); padding: var(--space-3) var(--space-4); display: grid; gap: 2px; }
+.inline-form { display: grid; gap: var(--space-3); grid-template-columns: 1fr 1fr; }
+.inline-form .full { grid-column: 1 / -1; }
+.req-card { display: grid; gap: var(--space-3); padding: var(--space-4) 0; border-bottom: 1px solid var(--line); }
+.req-card:last-child { border-bottom: 0; }
+.req-card form { display: grid; gap: var(--space-2); }
+@media (max-width: 920px) { .drawer { padding: var(--space-4); } .tabbar { display: flex; overflow-x: auto; scrollbar-width: none; }
+  .tabbar::-webkit-scrollbar { display: none; }
+  .tabbar a { flex: 0 0 22%; min-width: 76px; } }
+
+.stat .v { font-size: clamp(1.5rem, 6.5vw, 2.5rem); overflow-wrap: anywhere; }
+.t td.num, .t td .num { white-space: nowrap; }
+
+/* права и роли */
+.t th.c, .t td.c { text-align: center; }
+table.perm { min-width: 920px; }
+table.perm th { white-space: normal; vertical-align: bottom; }
+.chip input { margin-right: 6px; vertical-align: middle; }
+#m-services { flex-wrap: wrap; }
+select.small { min-height: 34px; padding: 0 8px; width: auto; }
+
+
+/* «светофор» срочности заявок и живая лента */
+.lvl { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; line-height: 1.5; color: #fff; }
+.lvl-red { background: #d92d20; }
+.lvl-orange { background: #e8870e; }
+.lvl-green { background: #2f9e5b; }
+.lvl-row { align-items: center; gap: 12px; margin: 2px 0 6px; }
+.due { font-size: 14px; color: var(--muted, #5b6785); }
+.due.over { color: #d92d20; font-weight: 700; }
+.nav-n { margin-left: auto; min-width: 22px; padding: 1px 7px; border-radius: 999px; font-size: 12px; font-weight: 700; text-align: center; color: #fff; background: #2f9e5b; }
+.nav-n.orange { background: #e8870e; }
+.nav-n.red { background: #d92d20; }
+.live { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #2f9e5b; }
+.live::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; animation: live-pulse 1.8s ease-in-out infinite; }
+.live.off { color: #d92d20; }
+.live.off::before { animation: none; }
+.live.off::after { content: " — связь потеряна, переподключаюсь"; }
+@keyframes live-pulse { 50% { opacity: .35; } }
+.new-pill { position: fixed; left: 50%; bottom: 84px; z-index: 50; transform: translateX(-50%); padding: 12px 22px; border: 0; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 700; color: #fff; background: #3668f2; box-shadow: 0 14px 30px -10px rgba(54, 104, 242, .8); cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .live::before { animation: none; } }

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Платежи — личный кабинет АСВТ</title>
+<script src="js/app-mode.js"></script><script src="js/theme-init.js"></script>
+<link rel="icon" href="img/asvt-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="geologica.css">
+<link rel="stylesheet" href="css/site.css?v=8">
+<link rel="stylesheet" href="css/glass.css?v=3">
+<link rel="stylesheet" href="css/cabinet.css?v=23">
+</head>
+<!-- ЛИЧНЫЙ КАБИНЕТ · ПЛАТЕЖИ. Откуда взялась сумма на счёте: «уравнение месяца», столбики по месяцам, вся история.
+     Баланс нигде не хранится отдельной цифрой: это сумма строк таблицы operations (см. backend/db/migrations/001_init.sql). -->
+<body data-area="cabinet" data-page="payments">
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header class="top" id="top"></header>
+
+<main id="main" class="cab" aria-busy="true">
+  <header class="cab-head">
+    <h1>Платежи</h1>
+    <p>Здесь видно каждую операцию: когда пополняли счёт и за что списали.</p>
+  </header>
+
+  <div class="blocks">
+
+    <!-- БЛОК 1 · график: как менялась сумма на счёте, либо столбики по месяцам -->
+    <section class="blk w8 gb-glass" aria-labelledby="p-chart">
+      <div class="blk-name"><h2 id="p-chart">Движение денег</h2>
+        <div class="chips chips-sm" role="group" aria-label="Вид графика">
+          <button class="chip" type="button" data-view="balance" aria-pressed="true">Сумма на счёте</button>
+          <button class="chip" type="button" data-view="months" aria-pressed="false">По месяцам</button>
+        </div>
+      </div>
+      <div class="chips chips-sm ch-ranges" id="ranges" role="group" aria-label="Период">
+        <button class="chip" type="button" data-days="30" aria-pressed="false" aria-label="Месяц">1 мес</button>
+        <button class="chip" type="button" data-days="91" aria-pressed="false" aria-label="3 месяца">3 мес</button>
+        <button class="chip" type="button" data-days="182" aria-pressed="false" aria-label="6 месяцев">6 мес</button>
+        <button class="chip" type="button" data-days="365" aria-pressed="false">Год</button>
+      </div>
+      <div class="ch-stats" id="ch-sum"></div>
+      <div id="chart" class="chart"></div>
+      <p class="legend" id="legend" hidden><span>Пополнения</span><span class="out">Списания</span></p>
+    </section>
+
+    <!-- БЛОК 2 · уравнение месяца: было + пришло − потратили = сейчас -->
+    <section class="blk w4 gb-glass" aria-labelledby="p-eq">
+      <div class="blk-name"><h2 id="p-eq" data-f="eq-title">Этот месяц</h2></div>
+      <dl class="kv kv-inline">
+        <div><dt data-f="eq-start-label">Было на 1-е число</dt><dd data-f="eq-start">—</dd></div>
+        <div><dt>Пополнили</dt><dd class="pos" data-f="eq-in">—</dd></div>
+        <div><dt>Списали</dt><dd data-f="eq-out">—</dd></div>
+        <div class="total"><dt>Сейчас на счёте</dt><dd data-f="eq-now">—</dd></div>
+      </dl>
+      <div class="acts acts-tight"><a class="cbtn cbtn-main" href="payment.html">Пополнить счёт</a></div>
+    </section>
+
+    <!-- БЛОК 3 · вся история операций -->
+    <section class="blk gb-glass" aria-labelledby="p-all">
+      <div class="blk-name"><h2 id="p-all">История операций</h2></div>
+      <div class="chips" role="group" aria-label="Какие операции показать">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">Все</button>
+        <button class="chip" type="button" data-filter="in" aria-pressed="false">Пополнения</button>
+        <button class="chip" type="button" data-filter="out" aria-pressed="false">Списания</button>
+      </div>
+      <div id="history"></div>
+      <div class="acts"><button class="cbtn" type="button" id="more" hidden>Показать ещё</button></div>
+    </section>
+
+  </div>
+</main>
+
+<script src="js/liquid-nav.js?v=6"></script>
+<script type="module" src="js/cab/payments.js?v=1"></script>
+</body>
+</html>

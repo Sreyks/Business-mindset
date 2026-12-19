@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Рабочее место оператора — АСВТ</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#e6edff">
+  <link rel="icon" href="/img/asvt-logo.svg" type="image/svg+xml">
+  <!-- Тема и вид — те же, что у кабинета абонента: стекло и цвета в glass.css, шапка и меню-капелька в admin-nav.css.
+       admin-theme.js ставит светлую/тёмную тему ДО отрисовки (общий выбор с кабинетом) и даёт старому коду admin.js заглушку ASVT_THEME. -->
+  <script src="/js/admin-theme.js"></script>
+  <link rel="stylesheet" href="/geologica.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="stylesheet" href="/css/glass.css">
+  <link rel="stylesheet" href="/css/admin-nav.css">
+  <link rel="stylesheet" href="/css/admin-glass.css">
+  <link rel="stylesheet" href="/css/admin-work.css">
+  <script src="/js/perf.js" defer></script>
+</head>
+<body class="adm" data-area="cabinet">
+  <a class="skip" href="#main">К содержимому</a>
+  <header class="top" id="top"></header><!-- шапку и меню-капельку рисует js/admin.js (buildTop) — как js/cab/shell.js у кабинета -->
+  <main id="main" class="adm-main" tabindex="-1" aria-live="polite"></main>
+  <script src="/js/liquid-nav.js"></script>
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

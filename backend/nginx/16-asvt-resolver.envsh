@@ -1,0 +1,2 @@
+export NGINX_RESOLVER="${NGINX_RESOLVER:-$(awk '/^nameserver/ {print $2; exit}' /etc/resolv.conf)}"
+export API_HOST="$(printf '%s' "${API_HOST:-api}" | tr -d '\015')"

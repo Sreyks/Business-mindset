@@ -1,0 +1,25 @@
+{
+  // Запуск: Ctrl+Shift+P → «Tasks: Run Task» → выбрать задачу. Это те же команды, что мы запускали руками.
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Сайт: запустить (http://127.0.0.1:8093)",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File ops\\local_start.ps1",
+      "problemMatcher": []
+    },
+    {
+      "label": "Тесты: прогнать все",
+      "type": "shell",
+      "command": ".venv\\Scripts\\python.exe ops\\local_test.py",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Линтер: проверить Python (ruff)",
+      "type": "shell",
+      "command": ".venv\\Scripts\\python.exe -m ruff check backend",
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Настройки — личный кабинет АСВТ</title>
+<script src="js/app-mode.js"></script><script src="js/theme-init.js"></script>
+<link rel="icon" href="img/asvt-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="geologica.css">
+<link rel="stylesheet" href="css/site.css?v=8">
+<link rel="stylesheet" href="css/glass.css?v=3">
+<link rel="stylesheet" href="css/cabinet.css?v=20">
+</head>
+<!-- ЛИЧНЫЙ КАБИНЕТ · НАСТРОЙКИ. Мои данные, смена пароля, оформление.
+     Паспорт показываем только «маской» (серия и номер закрыты звёздочками): целиком он зашифрован в базе
+     и открывается лишь оператору с записью в журнал. Свои данные абонент меняет заявкой — их проверяет человек. -->
+<body data-area="cabinet" data-page="settings">
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header class="top" id="top"></header>
+
+<main id="main" class="cab" aria-busy="true">
+  <header class="cab-head">
+    <h1>Настройки</h1>
+    <p>Ваши данные, пароль и оформление кабинета.</p>
+  </header>
+
+  <div class="blocks">
+
+    <!-- БЛОК 1 · мои данные -->
+    <section class="blk w7 gb-glass" aria-labelledby="s-me">
+      <div class="blk-name"><h2 id="s-me">Мои данные</h2></div>
+      <dl class="kv">
+        <div><dt>Фамилия, имя, отчество</dt><dd data-f="fio">—</dd></div>
+        <div><dt>Телефон</dt><dd data-f="phone">—</dd></div>
+        <div><dt>Почта</dt><dd data-f="email">—</dd></div>
+        <div><dt>Паспорт</dt><dd data-f="passport">—</dd></div>
+        <div><dt>Договор</dt><dd data-f="contract">—</dd></div>
+        <div><dt>Адрес подключения</dt><dd data-f="address">—</dd></div>
+      </dl>
+      <form class="cform" id="me-form" novalidate>
+        <label class="cfld"><span>Что изменилось</span>
+          <textarea class="cin" id="me-text" maxlength="500" placeholder="Например: новый телефон +7 900 000-00-00" aria-describedby="me-err"></textarea>
+          <small>Данные меняет оператор: он проверит заявку и ответит в разделе «Заявки».</small></label>
+        <p class="msg err" id="me-err" role="alert"></p>
+        <button class="cbtn" type="submit" id="me-send">Отправить заявку на изменение</button>
+      </form>
+    </section>
+
+    <!-- БЛОК 2 · пароль -->
+    <section class="blk w5 gb-glass" aria-labelledby="s-pass">
+      <div class="blk-name"><h2 id="s-pass">Пароль</h2></div>
+      <form class="cform" id="pass-form" novalidate>
+        <div class="cfld"><label for="p-old">Текущий пароль</label>
+          <div class="pw"><input class="cin" id="p-old" type="password" autocomplete="current-password"><button class="pw-eye" type="button" data-eye="p-old" aria-label="Показать пароль"></button></div></div>
+        <div class="cfld"><label for="p-new">Новый пароль</label>
+          <div class="pw"><input class="cin" id="p-new" type="password" autocomplete="new-password" aria-describedby="p-hint"><button class="pw-eye" type="button" data-eye="p-new" aria-label="Показать пароль"></button></div>
+          <div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <small id="p-hint" aria-live="polite">Не короче 8 символов. Лучше — фраза из нескольких слов.</small></div>
+        <div class="cfld"><label for="p-new2">Новый пароль ещё раз</label>
+          <div class="pw"><input class="cin" id="p-new2" type="password" autocomplete="new-password"><button class="pw-eye" type="button" data-eye="p-new2" aria-label="Показать пароль"></button></div></div>
+        <p class="msg err" id="pass-err" role="alert"></p>
+        <button class="cbtn cbtn-main" type="submit" id="pass-send">Сменить пароль</button>
+        <p class="muted">После смены пароля кабинет закроется на всех остальных устройствах.</p>
+      </form>
+    </section>
+
+    <!-- БЛОК 3 · оформление -->
+    <section class="blk gb-glass" aria-labelledby="s-look">
+      <div class="blk-name"><h2 id="s-look">Оформление</h2></div>
+      <div class="chips" role="group" aria-label="Тема оформления">
+        <button class="chip" type="button" data-theme-pick="light" aria-pressed="false">Светлая тема</button>
+        <button class="chip" type="button" data-theme-pick="dark" aria-pressed="false">Тёмная тема</button>
+      </div>
+      <p class="muted">Выбор запоминается в этом браузере.</p>
+    </section>
+
+  </div>
+</main>
+
+<script src="js/liquid-nav.js?v=6"></script>
+<script type="module" src="js/cab/settings.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Оплата — АСВТ</title>
+<link rel="icon" href="img/asvt-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="geologica.css">
+<link rel="stylesheet" href="css/site.css?v=7">
+<link rel="stylesheet" href="css/pages.css?v=5">
+</head>
+<body data-area="guest" data-page="pay">
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header class="top" id="top"></header><!-- шапку и подвал рисует js/layout.js — они одни на все страницы -->
+
+<main id="main">
+<h1 class="vh">Оплата</h1>
+<section class="sec first"><div class="sec-in"><div class="pay-grid">
+<div class="form-card" data-reveal><h3 id="pay-title">Пополнить баланс</h3><p id="pay-lead">Входить не нужно: введите номер договора и сумму. Платить можно и за близких.</p>
+<form class="form" id="pay-form" novalidate>
+<label class="fld"><span>Номер договора</span><input name="number" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="Например, 617367" aria-label="Номер договора"></label>
+<div class="fld"><span>Сумма, ₽</span>
+<div class="chips" style="margin-bottom:10px"><button type="button" class="chip" data-sum="300" aria-pressed="false">300</button><button type="button" class="chip" data-sum="500" aria-pressed="false">500</button><button type="button" class="chip" data-sum="1000" aria-pressed="false">1 000</button><button type="button" class="chip" data-sum="2000" aria-pressed="false">2 000</button></div>
+<input name="sum" inputmode="numeric" placeholder="Другая сумма" maxlength="5" aria-label="Другая сумма в рублях"></div>
+<button class="btn btn-main btn-big" type="submit">Продолжить</button>
+<p class="form-note">Способ оплаты выберете на следующем шаге. Сумма за один раз — от 10 до 10 000 ₽.</p></form>
+<div id="pay-step2" hidden><dl class="pay-sum"><div><dt>Договор</dt><dd id="p2-num">—</dd></div><div><dt>Владелец</dt><dd id="p2-holder">—</dd></div><div><dt>К оплате</dt><dd id="p2-sum">—</dd></div></dl>
+<fieldset class="pay-opts"><legend>Способ оплаты</legend><label class="pay-opt"><input type="radio" name="gmethod" value="sbp" checked><span>По QR-коду (СБП)<small>В приложении вашего банка</small></span></label><label class="pay-opt"><input type="radio" name="gmethod" value="card"><span>Банковской картой<small>Visa, Mastercard, «Мир»</small></span></label></fieldset>
+<div class="pay-qr" id="p2-qr"><svg viewBox="0 0 21 21" width="168" height="168" role="img" aria-label="Учебный QR-код" id="p2-qrsvg" fill="currentColor"></svg><p>Учебный QR-код: сканировать его не нужно, просто нажмите «Подтвердить платёж».</p></div>
+<p class="pay-card" id="p2-card" hidden>На настоящем сайте здесь открылась бы защищённая страница банка. Данные карты мы у себя не собираем и не просим.</p>
+<p class="form-note">Тестовый режим: деньги с карты не списываются, сумма сразу запишется на договор.</p><p class="err" id="p2-err" role="alert"></p>
+<div class="pay-acts"><button class="btn btn-main btn-big" type="button" id="p2-go">Подтвердить платёж</button><button class="btn btn-big" type="button" id="p2-back">Изменить</button></div></div>
+<div id="pay-step3" hidden tabindex="-1"><dl class="pay-sum"><div><dt>Договор</dt><dd id="p3-num">—</dd></div><div><dt>Владелец</dt><dd id="p3-holder">—</dd></div><div><dt>Сумма</dt><dd id="p3-sum">—</dd></div><div><dt>Номер операции</dt><dd id="p3-id">—</dd></div><div><dt>Дата и время</dt><dd id="p3-when">—</dd></div></dl>
+<p class="form-note">Платёж проведён в тестовом режиме. Баланс договора вы увидите в личном кабинете.</p><div class="pay-acts"><a class="btn btn-main btn-big" href="login.html">Войти в личный кабинет</a><button class="btn btn-big" type="button" id="p3-print">Напечатать</button></div></div></div>
+<div class="methods" data-reveal>
+<article class="method"><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="6" width="17" height="13" rx="3"/><path d="M3.5 10h17M15.5 14.5h1.5"/></svg></span><div><h3>Банковская карта</h3><p>Visa, Mastercard и «Мир» без комиссии. Данные карты нигде не сохраняются.</p></div></article>
+<article class="method"><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 14h2v2M14 18h2M18 18h2v2h-2z"/></svg></span><div><h3>QR-код (СБП)</h3><p>Отсканируйте код в приложении своего банка и подтвердите платёж.</p></div></article>
+<article class="method"><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l7 2.6v5.4c0 4.4-2.9 7.6-7 9-4.1-1.4-7-4.6-7-9V6.1Z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg></span><div><h3>Сколько платить — видно сразу</h3><p>В личном кабинете написано, какого числа и сколько спишется и хватит ли денег на счёте.</p></div></article>
+<p style="color:var(--ink-soft)">Входить можно по почте или по номеру договора — он указан в договоре.</p>
+</div>
+</div></div></section>
+
+</main>
+
+<script src="js/liquid-nav.js?v=4"></script>
+<script src="js/glass-logo.js?v=9"></script>
+<script src="js/layout.js?v=10"></script>
+<script src="js/site-ui.js?v=3"></script>
+</body>
+</html>

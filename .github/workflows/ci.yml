@@ -1,0 +1,52 @@
+# Автопроверка при каждом коммите: линтер → миграции → заполнение → тесты (с Redis) → тест фронтенда
+name: CI
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env: { POSTGRES_DB: asvt, POSTGRES_USER: asvt_owner, POSTGRES_PASSWORD: ci-owner-pass }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U asvt_owner -d asvt" --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+    env:
+      POSTGRES_DB: asvt
+      OWNER_USER: asvt_owner
+      OWNER_PASSWORD: ci-owner-pass
+      APP_USER: asvt_app
+      APP_PASSWORD: ci-app-pass
+      REPORT_USER: asvt_report
+      REPORT_PASSWORD: ci-report-pass
+      PASSPORT_KEY: ci-passport-key
+      REDIS_URL: redis://127.0.0.1:6379/0
+      DB_HOST: 127.0.0.1
+      DB_PORT: "5432"
+      DB_DIR: ${{ github.workspace }}/backend/db
+      LOGINS_DIR: ${{ runner.temp }}
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip, cache-dependency-path: backend/requirements-dev.txt }
+      - run: pip install -r requirements-dev.txt
+      - name: Линтер
+        run: ruff check .
+      - name: Миграции и вымышленные данные
+        run: |
+          python -m scripts.migrate
+          python -m scripts.seed_fake --count 100 --reset
+      - name: Тесты и покрытие
+        run: pytest -q --cov=app --cov-report=term-missing
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Тест подписей фронтенда
+        working-directory: .
+        run: node --test frontend/connect/format.test.mjs

@@ -1,0 +1,118 @@
+/* Рабочее место оператора · вид кабинета абонента.
+   Что здесь происходит:
+   1) ПЕРЕВОД КРАСОК. Старые компоненты оператора (карточки, таблицы, кнопки, окна) красятся переменными --ink, --surface, --accent…
+      Мы не переписываем каждый из них, а пересаживаем эти переменные на палитру кабинета --c-* (glass.css). Поэтому светлая и тёмная
+      темы работают сами, и любой цвет меняется в одном месте — в glass.css.
+   2) СТЕКЛО. Карточки, окна и всплывающие строки — тот же «материал», что у блоков кабинета.
+   3) ПЛАВНОСТЬ. Экран при переходе гаснет и «въезжает», карточки и строки мягко реагируют на мышь, всё выключается при reduced-motion. */
+
+body.adm {
+  --paper: var(--c-bg);
+  --surface: var(--c-solid);
+  --surface-2: color-mix(in srgb, var(--c-ink) 6%, transparent);
+  --ink: var(--c-ink); --ink-2: var(--c-soft); --ink-3: var(--c-soft);
+  --line: var(--c-line); --line-strong: color-mix(in srgb, var(--c-ink) 24%, transparent);
+  --accent: var(--c-main); --accent-ink: var(--c-main-ink);
+  --accent-hover: color-mix(in srgb, var(--c-main) 84%, #000);
+  --accent-soft: color-mix(in srgb, var(--c-main) 14%, transparent);
+  --focus: var(--c-link);
+  --good: var(--c-ok); --good-soft: var(--c-ok-bg);
+  --warn: var(--c-warn); --warn-soft: var(--c-warn-bg);
+  --bad: var(--c-bad); --bad-soft: var(--c-bad-bg);
+  --scrim: var(--c-scrim);
+  --r-m: 16px; --r-l: 28px;
+  --shadow-1: 0 14px 34px -24px var(--c-shadow);
+  --shadow-2: 0 30px 64px -28px var(--c-shadow);
+  font-family: "Geologica", "Segoe UI", system-ui, sans-serif; font-size: 16px;
+}
+body.adm :focus-visible { outline-color: var(--c-link); }
+
+/* ---------- шапка: остатки старых правил app.css не мешают ---------- */
+body.adm .top { background: transparent; border: 0; position: sticky; padding: 12px clamp(16px, 3vw, 40px); }
+body.adm .brand { padding: 0; color: var(--c-ink); }
+body.adm .brand b { font-size: 22px; letter-spacing: .02em; }
+body.adm .brand small { color: var(--c-soft); font-size: 15px; margin-top: 4px; }
+body.adm .top-actions { gap: 10px; }
+body.adm .avatar { width: 48px; height: 48px; border: 1px solid var(--c-line); background: var(--c-btn); color: var(--c-ink); font-size: 15px; }
+body.adm .live { margin-right: 4px; }
+body.adm .nimbus-item { position: relative; }
+body.adm .nav-slot { display: contents; }
+body.adm .nimbus-item .nav-n { position: absolute; top: -5px; right: -3px; margin: 0; pointer-events: none; min-width: 20px; padding: 0 5px; font-size: 12px; line-height: 20px; box-shadow: 0 0 0 2px var(--c-drawer); }
+/* когда пунктов много (у Главы и Разработчика — восемь), подписи уходят раньше, чем у кабинета: до 1500 px остаются значки */
+@media (max-width: 1499px) and (min-width: 601px) {
+  body.adm .nimbus-nav.many .nimbus-label { display: none; }
+}
+#theme svg { width: 24px; height: 24px; }
+
+/* ---------- страница ---------- */
+main.adm-main { max-width: 1240px; width: 100%; margin: 0 auto; padding: 8px clamp(16px, 4vw, 48px) 96px; transition: opacity .14s ease; }
+main.adm-main.is-leaving { opacity: 0; }
+.page-head h1 { font-size: clamp(24px, 2.3vw, 30px); font-weight: 650; letter-spacing: -.02em; }
+.page-head p { color: var(--c-soft); }
+.page { animation: page-in .34s cubic-bezier(.22, 1, .36, 1) backwards; }
+@keyframes page-in { from { opacity: 0; transform: translateY(10px); } }
+
+/* ---------- стекло ---------- */
+body.adm .card {
+  border: 1px solid var(--c-line); border-radius: 28px; color: var(--c-ink); background: var(--c-glass);
+  -webkit-backdrop-filter: blur(12px) saturate(1.15); backdrop-filter: blur(12px) saturate(1.15);
+  box-shadow: inset 0 1px 0 var(--c-edge), 0 24px 56px -32px var(--c-shadow);
+  transition: transform .28s cubic-bezier(.22, 1, .36, 1), box-shadow .28s;
+}
+body.adm a.card:hover, body.adm a.tile:hover { transform: translateY(-3px); box-shadow: inset 0 1px 0 var(--c-edge), 0 30px 60px -28px var(--c-shadow); }
+body.adm .drawer, body.adm dialog, body.adm .toast {
+  background: var(--c-drawer); color: var(--c-ink); border: 1px solid var(--c-line);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2);
+}
+body.adm dialog { border-radius: 28px; }
+body.adm .toast { border-radius: 18px; box-shadow: 0 20px 44px -18px var(--c-shadow); animation: toast-in .4s cubic-bezier(.22, 1, .36, 1) backwards; }
+body.adm .drawer { border-radius: 28px 0 0 28px; animation: slide .34s cubic-bezier(.22, 1, .36, 1) backwards; }
+body.adm .drawer-scrim { background: var(--c-scrim); animation: fade .25s ease backwards; }
+@media (prefers-reduced-transparency: reduce) {
+  body.adm .card { background: var(--c-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  body.adm .drawer, body.adm dialog, body.adm .toast { background: var(--c-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* ---------- поля, кнопки, таблицы ---------- */
+body.adm .input, body.adm select.input, body.adm textarea.input { background: var(--c-field); border: 1px solid var(--c-line); border-radius: 14px; color: var(--c-ink); }
+body.adm .input:hover { border-color: var(--line-strong); }
+body.adm .input:focus-visible { border-color: var(--c-main); box-shadow: 0 0 0 4px var(--accent-soft); }
+body.adm .btn { font-weight: 600; box-shadow: 0 14px 28px -16px var(--c-main); transition: background .2s, transform .2s, filter .2s, box-shadow .2s; }
+body.adm .btn:hover { filter: brightness(1.08); }
+body.adm .btn:active { transform: scale(.97); }
+body.adm .btn.ghost, body.adm .btn.soft { box-shadow: none; }
+body.adm .btn.ghost { background: var(--c-btn); border: 1px solid var(--c-line); color: var(--c-btn-ink); }
+body.adm .btn.ghost:hover { background: var(--c-btn-hover); }
+body.adm .chip { background: var(--c-btn); border: 1px solid var(--c-line); color: var(--c-btn-ink); transition: background .2s, color .2s, border-color .2s, transform .2s; }
+body.adm .chip:active { transform: scale(.96); }
+body.adm .tabs { background: var(--c-btn); border-color: var(--c-line); }
+body.adm .tabs button { transition: background .25s, color .25s, box-shadow .25s; }
+body.adm .tabs button[aria-selected="true"] { background: var(--c-main); color: var(--c-main-ink); }
+body.adm .t th { color: var(--c-soft); }
+body.adm .t tr.row { transition: background .2s; }
+body.adm .t tr.row:hover, body.adm .t tr.row:focus-visible { background: color-mix(in srgb, var(--c-main) 9%, transparent); }
+body.adm .skel { background: var(--c-line); }
+body.adm .badge { background: var(--accent-soft); color: var(--c-link); }
+body.adm .badge.good { background: var(--c-ok-bg); color: var(--c-ok); }
+body.adm .badge.warn { background: var(--c-warn-bg); color: var(--c-warn); }
+body.adm .badge.bad { background: var(--c-bad-bg); color: var(--c-bad); }
+body.adm .stat.alert .v { color: var(--c-bad); }
+
+/* ---------- телефон: всплывающие строки сверху не закрывают меню-таблетку ---------- */
+@media (max-width: 600px) {
+  main.adm-main { padding-top: 76px; }
+  body.adm .toasts { top: auto; bottom: 16px; left: 16px; right: 16px; width: auto; }
+  body.adm .drawer { border-radius: 28px 28px 0 0; inset: 12% 0 0 0; width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page, body.adm .toast, body.adm .drawer, body.adm .drawer-scrim { animation: none; }
+  main.adm-main, body.adm .card, body.adm .btn, body.adm .chip { transition: none; }
+}
+
+/* телефон: в шапке остаются значок, меню-таблетка, тема и выход — как в кабинете */
+@media (max-width: 760px) {
+  body.adm .brand-text, body.adm .avatar, body.adm .live { display: none; }
+  body.adm .cbtn-small span { display: none; }
+  body.adm #exit { width: 48px; min-height: 48px; padding: 0; }
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вакансии — АСВТ</title>
+<link rel="icon" href="img/asvt-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="geologica.css">
+<link rel="stylesheet" href="css/site.css?v=7">
+<link rel="stylesheet" href="css/pages.css?v=5">
+</head>
+<body data-area="guest" data-page="about">
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header class="top" id="top"></header><!-- шапку и подвал рисует js/layout.js — они одни на все страницы -->
+
+<main id="main">
+<section class="sec first"><div class="sec-in">
+<div class="sec-head" data-reveal><span class="eyebrow">Вакансии</span><h1>Кого мы ищем</h1></div>
+<div class="g2">
+<article class="card job" data-reveal><div class="job-top"><div><h3>Монтажник кабельных линий</h3><p>Прокладка и подключение кабеля у абонентов</p></div><a class="btn btn-main" href="#apply" data-apply="Монтажник кабельных линий">Откликнуться</a></div><div class="tags"><span class="tag">Примерск</span><span class="tag">Полный день</span></div><div class="cols"><div><h4>Что делать</h4><ul class="ticks"><li>Прокладывать кабель в квартирах и домах</li><li>Подключать и настраивать оборудование</li><li>Аккуратно работать у клиента</li></ul></div><div><h4>Что нужно</h4><ul class="ticks"><li>Умение работать руками и с инструментом</li><li>Аккуратность и вежливость</li><li>Опыт приветствуется, научим</li></ul></div></div></article>
+<article class="card job" data-reveal><div class="job-top"><div><h3>Инженер связи</h3><p>Следит за работой сети и устраняет неполадки</p></div><a class="btn btn-main" href="#apply" data-apply="Инженер связи">Откликнуться</a></div><div class="tags"><span class="tag">Примерск</span><span class="tag">Полный день</span></div><div class="cols"><div><h4>Что делать</h4><ul class="ticks"><li>Следить за состоянием сети</li><li>Находить и устранять неполадки</li><li>Настраивать сетевое оборудование</li></ul></div><div><h4>Что нужно</h4><ul class="ticks"><li>Понимание, как устроены сети</li><li>Внимательность и спокойствие</li><li>Техническое образование приветствуется</li></ul></div></div></article>
+<article class="card job" data-reveal><div class="job-top"><div><h3>Специалист технической поддержки</h3><p>Отвечает абонентам и принимает заявки</p></div><a class="btn btn-main" href="#apply" data-apply="Специалист технической поддержки">Откликнуться</a></div><div class="tags"><span class="tag">Примерск или удалённо</span><span class="tag">Сменный график</span></div><div class="cols"><div><h4>Что делать</h4><ul class="ticks"><li>Отвечать на звонки и сообщения абонентов</li><li>Принимать заявки и ставить их в работу</li><li>Подсказывать простые решения</li></ul></div><div><h4>Что нужно</h4><ul class="ticks"><li>Грамотная, спокойная речь</li><li>Умение объяснять простыми словами</li><li>Базовые знания о компьютерах и Wi-Fi</li></ul></div></div></article>
+<article class="card job" data-reveal><div class="job-top"><div><h3>Менеджер по подключению</h3><p>Принимает заявки на подключение и согласует визит мастера</p></div><a class="btn btn-main" href="#apply" data-apply="Менеджер по подключению">Откликнуться</a></div><div class="tags"><span class="tag">Примерск</span><span class="tag">Полный день</span></div><div class="cols"><div><h4>Что делать</h4><ul class="ticks"><li>Принимать заявки на подключение</li><li>Согласовывать время визита мастера</li><li>Подбирать тариф под задачи клиента</li></ul></div><div><h4>Что нужно</h4><ul class="ticks"><li>Коммуникабельность</li><li>Опыт в продажах или сервисе приветствуется</li><li>Умение работать в нескольких программах</li></ul></div></div></article>
+
+</div></div></section>
+
+<section class="sec alt" id="apply"><div class="sec-in"><div class="split">
+<div data-reveal><div class="sec-head" data-reveal><span class="eyebrow">Нет подходящей вакансии?</span><h2>Расскажите о себе</h2><p>Напишите, чем вы занимались и что хотите делать. Мы свяжемся, когда появится подходящая работа.</p></div></div>
+<div class="form-card" data-reveal><h3 id="apply-title">Отклик на вакансию</h3><p>Выберите вакансию выше кнопкой «Откликнуться» или напишите свободно.</p>
+<form class="form" id="apply-form" data-form="contact" data-prefix="[Вакансия]" novalidate>
+<input type="hidden" name="vacancy" data-label="Вакансия" value="Любая подходящая">
+<div class="form-row"><label class="fld"><span>Имя</span><input name="name" type="text" placeholder="Как к вам обращаться" maxlength="200" autocomplete="name"></label><label class="fld"><span>Телефон</span><input name="phone" type="tel" placeholder="+7 900 000-00-00" maxlength="200" autocomplete="tel" inputmode="tel"></label></div><label class="fld"><span>Почта <em>(если удобнее ответ на почту)</em></span><input name="email" type="email" placeholder="name@example.ru" maxlength="200" autocomplete="email"></label>
+<label class="fld"><span>О себе <em>(необязательно)</em></span><textarea name="text" rows="4" maxlength="1500"></textarea></label>
+<button class="btn btn-main btn-big" type="submit">Отправить отклик</button></form></div>
+</div></div></section>
+
+</main>
+
+<script src="js/liquid-nav.js?v=4"></script>
+<script src="js/glass-logo.js?v=9"></script>
+<script src="js/layout.js?v=10"></script>
+<script src="js/site-ui.js?v=3"></script>
+</body>
+</html>

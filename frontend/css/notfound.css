@@ -1,0 +1,74 @@
+/* Страница 404 (404.html): тёмный фон «стеклянные складки» (js/glass-fold.js), «4 — привидение — 4», кнопка-«поток». */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body.nf { margin: 0; color: #fff; font-family: "Geologica", "Segoe UI", system-ui, sans-serif; font-size: 17px; line-height: 1.5; background: #050a22; -webkit-font-smoothing: antialiased; }
+h1, p { margin: 0; }
+:focus-visible { outline: 3px solid #9fc1ff; outline-offset: 4px; border-radius: 12px; }
+
+/* фон: сам canvas добавляет js/glass-fold.js; без WebGL виден тёмно-синий градиент */
+.nf-bg { position: fixed; inset: 0; z-index: -1; background: radial-gradient(60% 50% at 50% 40%, #12286f, #050a22 75%); overflow: hidden; }
+.nf-bg::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(55% 55% at 50% 50%, rgba(5, 10, 34, .55), rgba(5, 10, 34, .15) 80%, transparent); }   /* затемнение под текстом */
+
+.nf-main { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100svh; padding: 32px 20px; text-align: center; }
+.nf-row { display: flex; align-items: flex-end; justify-content: center; gap: clamp(10px, 2.4vw, 26px); margin-bottom: clamp(22px, 4vh, 34px); --h: clamp(64px, 10vw, 96px); }
+
+/* стекло: заливка + блик + светлая кромка (краски лежат в <defs> 404.html). Цифры той же высоты, что привидение */
+.nf-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.gl-fill { fill: url(#gl-fill); }
+.gl-shine { fill: url(#gl-shine); }
+.gl-edge { fill: none; stroke: url(#gl-edge); stroke-width: 3; stroke-linejoin: round; }
+.nf-num { display: block; flex: none; width: calc(var(--h) * 114 / 134 * 1.03); height: calc(var(--h) * 1.03); overflow: visible; user-select: none; filter: drop-shadow(0 8px 26px rgba(80, 160, 255, .45)); animation: nf-num .8s cubic-bezier(.43, .13, .23, .96) backwards; }
+.nf-n1 { --dir: -1; animation-delay: .1s; } .nf-n2 { --dir: 1; animation-delay: .2s; }
+@keyframes nf-num { from { opacity: 0; transform: translate(calc(var(--dir) * 40px), 15px); } }
+/* привидение: слои разделены — появление / парение / наведение, поэтому ничего не дёргается и не подменяется */
+.nf-ghost { position: relative; flex: none; width: calc(var(--h) * 120 / 130); height: var(--h); cursor: pointer; animation: nf-ghost-in .6s cubic-bezier(.43, .13, .23, .96) .15s backwards; }
+@keyframes nf-ghost-in { from { opacity: 0; transform: scale(.8) translateY(15px); } }
+.nf-float { width: 100%; height: 100%; animation: nf-float 2.4s ease-in-out infinite alternate; will-change: transform; }
+@keyframes nf-float { from { transform: translateY(-7px); } to { transform: translateY(7px); } }
+.nf-g { display: block; width: 100%; height: 100%; overflow: visible; transform-origin: 50% 85%; transition: transform .55s cubic-bezier(.34, 1.4, .64, 1); will-change: transform; }
+.nf-ghost:hover .nf-g { transform: translateY(-8px) scale(1.1) rotate(-5deg); }
+.nf-g .gl-edge { stroke-width: 2.6; }
+.g-eye { fill: #0b1a52; transform-box: fill-box; transform-origin: center; animation: nf-blink 5s infinite; }
+@keyframes nf-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+.g-cheek { fill: #ff9fbd; opacity: .8; }
+.g-mouth { fill: none; stroke: #0b1a52; stroke-width: 3.4; stroke-linecap: round; }
+.nf-ghost::before { content: ""; position: absolute; inset: -30% -40%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(111, 182, 255, .35), transparent); pointer-events: none; }   /* мягкое свечение вместо тяжёлого filter */
+.nf-shadow { position: absolute; left: 16%; right: 16%; bottom: -14px; height: 12px; border-radius: 50%; background: rgba(0, 0, 0, .35); animation: nf-shadow 2.4s ease-in-out infinite alternate; will-change: transform; }
+@keyframes nf-shadow { from { transform: scale(1.05); opacity: .9; } to { transform: scale(.75); opacity: .5; } }
+
+/* текст */
+.nf-i { animation: nf-rise .6s cubic-bezier(.43, .13, .23, .96) backwards; }
+.nf-d1 { animation-delay: .35s; } .nf-d2 { animation-delay: .45s; } .nf-d3 { animation-delay: .55s; } .nf-d4 { animation-delay: .65s; }
+@keyframes nf-rise { from { opacity: 0; transform: translateY(20px); } }
+h1.nf-i { margin-bottom: 8px; font-size: clamp(22px, 2.6vw, 30px); font-weight: 700; letter-spacing: -.03em; line-height: 1.1; text-wrap: balance; color: transparent; background: linear-gradient(180deg, #ffffff 15%, #b9dcff 60%, #7fb8ff); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 2px 18px rgba(5, 10, 34, .55)); }
+.nf-lead { max-width: 30em; margin: 0 auto 24px; font-size: 16px; color: #cfdcff; text-wrap: balance; }
+
+/* кнопка «поток»: стрелка уезжает, круг заливает кнопку (светлая на тёмном фоне) */
+.flow { position: relative; display: inline-flex; align-items: center; gap: 4px; overflow: hidden; padding: 12px 30px; border: 1.5px solid rgba(190, 225, 255, .6); border-radius: 100px; background: linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(111, 182, 255, .08)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), inset 0 -10px 18px -10px rgba(40, 90, 220, .5), inset 0 0 0 1px rgba(255, 255, 255, .08), 0 12px 34px -10px rgba(80, 160, 255, .7); color: #fff; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer;
+  transition: border-color .6s cubic-bezier(.23, 1, .32, 1), color .6s cubic-bezier(.23, 1, .32, 1), border-radius .6s cubic-bezier(.23, 1, .32, 1), transform .3s; }
+.flow::before { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .5) 50%, transparent 65%); transform: translateX(-130%); transition: transform .9s cubic-bezier(.23, 1, .32, 1); }
+.flow:hover::before, .flow:focus-visible::before { transform: translateX(130%); }
+.flow-a { position: absolute; z-index: 9; width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: left .8s cubic-bezier(.34, 1.56, .64, 1), right .8s cubic-bezier(.34, 1.56, .64, 1), stroke .8s; }
+.flow-a1 { left: -25%; } .flow-a2 { right: 14px; }
+.flow-t { position: relative; z-index: 1; transform: translateX(-12px); transition: transform .8s ease-out; }
+.flow-c { position: absolute; top: 50%; left: 50%; width: 16px; height: 16px; border-radius: 50%; background: #fff; opacity: 0; transform: translate(-50%, -50%); transition: width .8s cubic-bezier(.19, 1, .22, 1), height .8s cubic-bezier(.19, 1, .22, 1), opacity .8s cubic-bezier(.19, 1, .22, 1); }
+.flow:hover, .flow:focus-visible { border-color: transparent; color: #0b1a52; border-radius: 14px; }
+.flow:hover .flow-a1, .flow:focus-visible .flow-a1 { left: 14px; stroke: #0b1a52; }
+.flow:hover .flow-a2, .flow:focus-visible .flow-a2 { right: -25%; stroke: #0b1a52; }
+.flow:hover .flow-t, .flow:focus-visible .flow-t { transform: translateX(12px); }
+.flow:hover .flow-c, .flow:focus-visible .flow-c { width: 260px; height: 260px; opacity: 1; }
+.flow:active { transform: scale(.95); }
+
+/* «Что значит 404?» */
+.nf-what { margin-top: 36px; max-width: 34em; }
+.nf-what summary { display: inline-block; list-style: none; cursor: pointer; color: #cfdcff; opacity: .8; text-decoration: underline; transition: opacity .2s; }
+.nf-what summary::-webkit-details-marker { display: none; }
+.nf-what summary:hover, .nf-what[open] summary { opacity: 1; }
+.nf-what p { margin-top: 12px; font-size: 16px; color: #dbe6ff; animation: nf-rise .4s cubic-bezier(.43, .13, .23, .96); }
+.nf-what a { color: #9fd0ff; font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nf-num, .nf-ghost, .nf-float, .nf-shadow, .nf-i, .g-eye, .nf-what p { animation: none; }
+  .flow, .flow *, .nf-what summary, .nf-g { transition: none; }
+}

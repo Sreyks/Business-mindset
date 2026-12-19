@@ -1,0 +1,64 @@
+/* Приложение АСВТ (app.html): заставка, вход, экран загрузки. Всегда на БЕЛОМ фоне. (Не путать с css/app.css — это стили рабочего места оператора.)
+   Общие классы формы (.lg-*) берём из css/login.css, цвета — из css/site.css. Экран загрузки .ld (значок + крутилка внизу) используется
+   заставкой, входом И кабинетом (js/cab/apploader.js, js/app-mode.js): у всех трёх значок стоит в одном и том же месте и того же размера,
+   поэтому при переходе с экрана на экран ничего не прыгает и не мигает. */
+
+body.app { margin: 0; min-height: 100dvh; background: #fff; overflow-x: hidden; }
+
+/* ---------- общий каркас экранов ---------- */
+.scr { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background: #fff; transition: opacity .5s ease, visibility .5s; }
+.scr[hidden] { display: none; }
+.scr.is-out { opacity: 0; visibility: hidden; pointer-events: none; }
+.scr.is-in { animation: scr-in .55s ease backwards; }
+@keyframes scr-in { from { opacity: 0; } }
+
+/* ---------- экран загрузки: значок по центру, крутилка в самом низу ---------- */
+.ld { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; background: #fff;
+  transition: opacity .38s ease; }
+.ld.is-out { opacity: 0; pointer-events: none; }
+.ld-box { position: relative; width: 120px; height: 120px; flex: none; }
+/* Значок: пока играет анимация — спрятан (её рисует холст поверх), потом проявляется и ОСТАЁТСЯ на месте. */
+.ld-still { display: block; width: 100%; height: 100%; border-radius: 34px; box-shadow: 0 22px 40px -20px rgba(54, 104, 242, .7); transition: opacity .45s ease; }
+.is-playing .ld-still { opacity: 0; box-shadow: none; }
+/* Холст анимации крупнее значка в 1,564 раза — как у значка в шапке сайта (68,8 к 44 px) */
+.ld-anim { position: absolute; left: -28.2%; top: -28.2%; width: 156.4%; height: 156.4%; pointer-events: none; z-index: 2; transition: opacity .4s ease; }
+.ld-text { margin: 0; min-height: 26px; font-size: 17px; color: var(--ink-soft, #46506b); text-align: center; }
+/* Крутилка «загрузка» — в самом низу экрана. Появляется, когда анимация закончилась и значок встал на место. */
+.ld-spin { position: fixed; left: 50%; bottom: calc(44px + env(safe-area-inset-bottom)); width: 32px; height: 32px; margin-left: -16px; box-sizing: border-box;
+  border-radius: 50%; border: 3px solid rgba(54, 104, 242, .18); border-top-color: #3668f2; opacity: 0; transition: opacity .45s ease;
+  animation: ld-rot .85s linear infinite; }
+.is-ready .ld-spin { opacity: 1; }
+@keyframes ld-rot { to { transform: rotate(360deg); } }
+
+/* ---------- вход ---------- */
+.au { justify-content: flex-start; overflow-y: auto; padding-top: max(28px, env(safe-area-inset-top)); padding-bottom: max(32px, env(safe-area-inset-bottom)); gap: 0; }
+.au-card { width: 100%; max-width: 420px; margin: auto; padding: 0 22px; }
+.au-brand { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-bottom: 18px; text-align: center; }
+.au-logo { position: relative; width: 84px; height: 84px; padding: 0; border: 0; border-radius: 24px; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.au-logo > img { display: block; width: 100%; height: 100%; border-radius: 24px; transition: opacity .4s ease; }
+.au-logo.is-animating > img { opacity: 0; }
+.au-anim { position: absolute; left: -28.2%; top: -28.2%; width: 156.4%; height: 156.4%; pointer-events: none; z-index: 2; }
+.au-logo:focus-visible { outline: 3px solid var(--blue); outline-offset: 5px; }
+.au-brand b { display: block; font-size: 26px; line-height: 1; letter-spacing: -.01em; }
+.au-brand small { display: block; margin-top: 5px; font-size: 16px; color: var(--ink-soft); }
+.au h1 { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -.025em; line-height: 1.1; text-align: center; }
+.au .lg-lead { text-align: center; }
+.au .lg-alt button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 46px; border: 0; border-radius: 14px; font: inherit; font-size: 16px; font-weight: 600; color: var(--ink);
+  background: #fff; box-shadow: inset 0 0 0 1px rgba(11, 19, 43, .14); cursor: pointer; transition: background .2s, transform .2s; }
+.au .lg-alt button:hover { background: #eef3ff; }
+.au .lg-alt button:active { transform: scale(.97); }
+.au .lg-alt .dot { width: 18px; height: 18px; border-radius: 6px; background: #21a038; }
+.au .lg-alt .dot.g { background: #1f5ee0; }
+.au .lg-form { animation: none; }
+.au .lg-form.in { animation: rise .5s cubic-bezier(.22, 1, .36, 1) backwards; }
+.au-install { display: block; margin: 14px auto 0; }
+.au-install[hidden] { display: none; }
+
+/* ---------- маленькие экраны и спокойный режим ---------- */
+@media (min-width: 700px) { .au-card { padding: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ld-spin { animation-duration: 2.4s; }          /* крутилка — это «идёт загрузка», убирать её нельзя; просто медленнее */
+  .scr, .scr.is-in, .au .lg-form.in, .ld { animation: none; transition: none; }
+}

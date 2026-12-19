@@ -1,0 +1,17 @@
+.env
+backups/
+__pycache__/
+*.pyc
+.coverage
+.pytest_cache/
+.venv/
+# пароли вымышленных людей — только локально
+data/ЛОГИНЫ-ДЕМО.md
+local/
+downloads/*.apk
+backend/k8s/secret.yaml
+
+desktop/node_modules/
+desktop/dist/
+local/desktop-profile/
+local/phone-profile/

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Тарифы — личный кабинет АСВТ</title>
+<script src="js/app-mode.js"></script><script src="js/theme-init.js"></script>
+<link rel="icon" href="img/asvt-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="geologica.css">
+<link rel="stylesheet" href="css/site.css?v=8">
+<link rel="stylesheet" href="css/glass.css?v=3">
+<link rel="stylesheet" href="css/cabinet.css?v=21">
+</head>
+<!-- ЛИЧНЫЙ КАБИНЕТ · ТАРИФЫ. Куда можно перейти и какие услуги подключить. Свой тариф здесь не повторяем — он на «Обзоре».
+     Важно: сайт НЕ меняет договор сам. Он создаёт заявку (POST /api/cabinet/requests), а применяет её оператор
+     в рабочем месте — одной кнопкой, по коду тарифа в скобках. Так изменение всегда видит и подтверждает человек. -->
+<body data-area="cabinet" data-page="services">
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header class="top" id="top"></header>
+
+<main id="main" class="cab" aria-busy="true">
+  <header class="cab-head">
+    <h1>Тарифы</h1>
+    <p>Выберите, на какой тариф перейти: сначала покажем, что изменится, и только потом отправим заявку.</p>
+  </header>
+
+  <div class="blocks">
+    <h2 class="sec-title" id="t-plans">Интернет</h2>
+    <div class="plans" id="plans" role="group" aria-labelledby="t-plans"></div>
+
+    <section class="blk w7 gb-glass" aria-labelledby="t-svc">
+      <div class="blk-name"><h2 id="t-svc">Дополнительные услуги</h2></div>
+      <div id="svcs"></div>
+    </section>
+
+    <section class="blk w5 gb-glass" aria-labelledby="t-how">
+      <div class="blk-name"><h2 id="t-how">Как это работает</h2></div>
+      <ol class="how">
+        <li><b>Выбираете</b><span>тариф или услугу и смотрите, как изменится плата.</span></li>
+        <li><b>Отправляете заявку</b><span>оператор получает её сразу.</span></li>
+        <li><b>Оператор применяет</b><span>и присылает уведомление. Новая цена — со следующего списания, <span data-f="next-date">1-го числа</span>.</span></li>
+      </ol>
+    </section>
+  </div>
+</main>
+
+<script src="js/liquid-nav.js?v=7"></script>
+<script type="module" src="js/cab/services.js"></script>
+</body>
+</html>

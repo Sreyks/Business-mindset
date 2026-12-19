@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Страница не найдена — АСВТ</title>
+<link rel="icon" href="/img/asvt-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/geologica.css">
+<link rel="stylesheet" href="/css/notfound.css?v=5">
+</head>
+<!-- Ошибка 404: стеклянные «4 — привидение — 4» на фоне анимированных стеклянных складок (js/glass-fold.js).
+     Пути абсолютные (от корня сайта), потому что сервер показывает эту страницу по любому неверному адресу. -->
+<body class="nf">
+<div class="nf-bg" aria-hidden="true"></div>
+
+<!-- общие «стеклянные» краски и формы: цифра 4 и привидение рисуются через <use> -->
+<svg class="nf-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gl-fill" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#dff0ff" stop-opacity=".75"/>
+      <stop offset=".45" stop-color="#6fb6ff" stop-opacity=".30"/>
+      <stop offset="1" stop-color="#2a55d8" stop-opacity=".55"/>
+    </linearGradient>
+    <linearGradient id="gl-edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+      <stop offset=".5" stop-color="#8fcaff" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#d6ecff" stop-opacity=".85"/>
+    </linearGradient>
+    <linearGradient id="gl-shine" gradientUnits="userSpaceOnUse" x1="-60" y1="0" x2="0" y2="0" gradientTransform="rotate(18)">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      <animateTransform attributeName="gradientTransform" type="translate" additive="sum" values="-40 0; 190 0; 190 0" keyTimes="0; .45; 1" dur="6s" repeatCount="indefinite"/>
+    </linearGradient>
+    <path id="gl-four" fill-rule="evenodd" d="M72 6H100V88H110V110H100V128H72V110H4V90ZM72 36 30 88H72Z"/>
+    <path id="gl-ghost" d="M60 8C34 8 16 28 16 54v52c0 6 6 9 11 5l9-8 10 9c3 3 8 3 11 0l7-7 7 7c3 3 8 3 11 0l10-9 9 8c5 4 11 1 11-5V54C112 28 86 8 60 8z"/>
+  </defs>
+</svg>
+
+<main class="nf-main" id="main">
+  <div class="nf-row" role="img" aria-label="404">
+    <svg class="nf-num nf-n1" viewBox="0 0 114 134" aria-hidden="true">
+      <use href="#gl-four" class="gl-fill"/><use href="#gl-four" class="gl-shine"/><use href="#gl-four" class="gl-edge"/>
+    </svg>
+
+    <div class="nf-ghost">
+      <div class="nf-float">
+        <svg class="nf-g" viewBox="0 0 120 130" aria-hidden="true">
+          <use href="#gl-ghost" class="gl-fill"/><use href="#gl-ghost" class="gl-shine"/><use href="#gl-ghost" class="gl-edge"/>
+          <ellipse class="g-eye" cx="45" cy="54" rx="6.5" ry="9"/>
+          <ellipse class="g-eye" cx="75" cy="54" rx="6.5" ry="9"/>
+          <ellipse class="g-cheek" cx="35" cy="72" rx="7" ry="4.5"/>
+          <ellipse class="g-cheek" cx="85" cy="72" rx="7" ry="4.5"/>
+          <path class="g-mouth" d="M52 77c3 6 13 6 16 0"/>
+        </svg>
+      </div>
+      <i class="nf-shadow" aria-hidden="true"></i>
+    </div>
+
+    <svg class="nf-num nf-n2" viewBox="0 0 114 134" aria-hidden="true">
+      <use href="#gl-four" class="gl-fill"/><use href="#gl-four" class="gl-shine"/><use href="#gl-four" class="gl-edge"/>
+    </svg>
+  </div>
+
+  <h1 class="nf-i nf-d1">Бу! Страница пропала!</h1>
+  <p class="nf-lead nf-i nf-d2">Ой! Эта страница, похоже, привидение — её здесь нет.</p>
+
+  <div class="nf-i nf-d3">
+    <a class="flow" href="/index.html">
+      <svg class="flow-a flow-a1" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <span class="flow-t">На главную</span>
+      <span class="flow-c" aria-hidden="true"></span>
+      <svg class="flow-a flow-a2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+</main>
+
+<script src="/js/glass-fold.js?v=4"></script>
+<script src="/js/notfound-bg.js?v=4"></script>
+</body>
+</html>
